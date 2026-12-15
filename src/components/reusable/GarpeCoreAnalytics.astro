@@ -1,0 +1,81 @@
+---
+// src/components/reusable/GarpeCoreAnalytics.astro
+interface Props {
+  tenantSlug: string;
+}
+
+const { tenantSlug } = Astro.props;
+const supabaseUrl = import.meta.env.PUBLIC_GARPE_CORE_SUPABASE_URL ?? "";
+const supabaseAnonKey = import.meta.env.PUBLIC_GARPE_CORE_SUPABASE_ANON_KEY ?? "";
+---
+
+<script is:inline define:vars={{ tenantSlug, supabaseUrl, supabaseAnonKey }}>
+  (function () {
+    const isLocal =
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+
+    function sendToGarpeCore(eventType, metadata = {}) {
+      if (!supabaseUrl || !supabaseAnonKey || !tenantSlug) return;
+
+      const payload = {
+        p_tenant_slug: tenantSlug,
+        p_event_type: eventType,
+        p_path: window.location.pathname,
+        p_metadata: metadata,
+      };
+
+      if (isLocal) {
+        console.log("[GARPE Analytics]", payload);
+        return;
+      }
+
+      fetch(`${supabaseUrl}/rest/v1/rpc/track_analytics_event`, {
+        method: "POST",
+        keepalive: true,
+        headers: {
+          "Content-Type": "application/json",
+          apikey: supabaseAnonKey,
+          Authorization: `Bearer ${supabaseAnonKey}`,
+        },
+        body: JSON.stringify(payload),
+      }).catch(() => {});
+    }
+
+    // 1. Registrar vista de página al cargar (incluyendo UTMs si vienen de Meta Ads)
+    const params = new URLSearchParams(window.location.search);
+    sendToGarpeCore("page_view", {
+      referrer: document.referrer || null,
+      utm_source: params.get("utm_source"),
+      utm_campaign: params.get("utm_campaign"),
+    });
+
+    // 2. Listener de clics (GTM + GARPE Core)
+    document.addEventListener("click", function (event) {
+      const trackElement = event.target.closest("[data-track]");
+      if (!trackElement) return;
+
+      const trackValue = trackElement.getAttribute("data-track");
+
+      // Mantener GTM / GA4 intacto
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "dl_clic_trackeado",
+        accion_boton: trackValue,
+      });
+
+      if (isLocal) {
+        console.log("[GTM] Dato empujado a GTM:", trackValue);
+      }
+
+      // Enviar a GARPE Core
+      const eventType = trackValue.startsWith("whatsapp-")
+        ? "whatsapp_click"
+        : "button_click";
+
+      sendToGarpeCore(eventType, {
+        accion_boton: trackValue,
+      });
+    });
+  })();
+</script>

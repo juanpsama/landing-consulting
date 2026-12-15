@@ -4,6 +4,7 @@ export const prerender = true;
 
 import "../styles/global.css";
 import GoogleTagManager from "../components/reusable/GoogleTagManager.astro";
+import GarpeCoreAnalytics from "../components/reusable/GarpeCoreAnalytics.astro";
 import SalesHeader from "../components/sales/SalesHeader.astro";
 import SalesHero from "../components/sales/SalesHero.astro";
 import SalesPersuasion from "../components/sales/SalesPersuasion.astro";
@@ -128,20 +129,7 @@ const jsonLdSchema = {
 		<!-- Footer (Semantic z-base) -->
 		<SalesFooter />
 
-		<!-- Click Telemetry for GTM & Meta Pixel Bridge -->
-		<script is:inline>
-			document.addEventListener("click", function (event) {
-				const trackElement = event.target.closest("[data-track]");
-				if (trackElement) {
-					const trackValue = trackElement.getAttribute("data-track");
-					window.dataLayer = window.dataLayer || [];
-					window.dataLayer.push({
-						event: "dl_clic_trackeado",
-						accion_boton: trackValue,
-						timestamp: new Date().toISOString(),
-					});
-				}
-			});
-		</script>
+		<!-- Click Telemetry for GTM & GARPE Core -->
+		<GarpeCoreAnalytics tenantSlug="grupogarpe" />
 	</body>
 </html>

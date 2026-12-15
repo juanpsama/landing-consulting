@@ -4,6 +4,7 @@ import "../styles/global.css";
 import NavBar from "../components/NavBar.astro";
 import Footer from "../components/Footer.astro";
 import GoogleTagManager from "../components/reusable/GoogleTagManager.astro";
+import GarpeCoreAnalytics from "../components/reusable/GarpeCoreAnalytics.astro";
 import { ui, defaultLang } from "../i18n/ui";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import WhatsappButton from "../components/WhatsappButton.astro";
@@ -124,24 +125,6 @@ const jsonLdSchema = generateOrganizationSchema(seoData, t, finalLang);
 
 		<Footer />
 
-		<script is:inline>
-			document.addEventListener("click", function (event) {
-				const trackElement = event.target.closest("[data-track]");
-
-				if (trackElement) {
-					const trackValue = trackElement.getAttribute("data-track");
-
-					window.dataLayer = window.dataLayer || [];
-					window.dataLayer.push({
-						event: "dl_clic_trackeado",
-						accion_boton: trackValue,
-					});
-
-					if (window.location.hostname === "localhost") {
-						console.log("[GTM] Dato empujado a GTM:", trackValue);
-					}
-				}
-			});
-		</script>
+		<GarpeCoreAnalytics tenantSlug="grupogarpe" />
 	</body>
 </html>

@@ -5,9 +5,14 @@ import type { SeoData, ServicesData } from '../types/data';
 
 export function generateOrganizationSchema(
     seoData: SeoData,
-    localizedUi: Record<string, string>,
+    localizedUi: Record<string, unknown>,
     currentLang: string
 ) {
+    const getUiString = (key: string): string | undefined => {
+        const value = localizedUi[key];
+        return typeof value === 'string' ? value : undefined;
+    };
+
     const typedServices = servicesData as ServicesData;
 
     // 1. Array de Empleados
@@ -15,7 +20,7 @@ export function generateOrganizationSchema(
         return {
             "@type": "Person",
             "name": [data.name, data.lastName, data.mothersLastName].filter(Boolean).join(' '),
-            "jobTitle": localizedUi[`role.${slug}`] || data.role,
+            "jobTitle": getUiString(`role.${slug}`) || data.role,
             "url": `https://${seoData.domain}/${currentLang}/team/${slug}`,
             "worksFor": {
                 "@type": "Organization",
@@ -45,8 +50,8 @@ export function generateOrganizationSchema(
         "url": `https://${seoData.domain}`,
         "logo": `https://${seoData.domain}/favicon.svg`,
         "image": `https://${seoData.domain}${seoData.thumbnail || '/garpe-thumbnail.jpg'}`,
-        "description": localizedUi['schema.description'],
-        "slogan": localizedUi['schema.slogan'],
+        "description": getUiString('schema.description'),
+        "slogan": getUiString('schema.slogan'),
         "makesOffer": offersArray,
         "employee": employeeArray,
         "sameAs": seoData.socials || []
