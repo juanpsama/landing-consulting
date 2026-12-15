@@ -127,7 +127,7 @@
 				"icon": "ph-chart-bar",
 				"title": "Data Analytics & BI",
 				"description": "Turn your data into actionable insights with business intelligence dashboards.",
-				"schema_description": "",
+				"schema_description": "Implementation of Business Intelligence (BI) and data analytics solutions. Development of custom dashboards, relational database modeling, and extraction of key performance indicators (KPIs) to facilitate informed decision-making and provide insight into the business's actual profit margins.",
 				"featured": false
 			},
 			{
