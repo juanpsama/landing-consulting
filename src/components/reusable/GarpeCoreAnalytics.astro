@@ -16,14 +16,47 @@ const supabaseAnonKey =
 			window.location.hostname === "localhost" ||
 			window.location.hostname === "127.0.0.1";
 
+		const isIgnored = (() => {
+			try {
+				return (
+					window.localStorage.getItem("garpe_ignore_analytics") ===
+					"1"
+				);
+			} catch {
+				return false;
+			}
+		})();
+
+		function getSessionId() {
+			try {
+				let sid = window.sessionStorage.getItem("garpe_sid");
+				if (!sid) {
+					sid =
+						typeof crypto !== "undefined" && crypto.randomUUID
+							? crypto.randomUUID()
+							: `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+					window.sessionStorage.setItem("garpe_sid", sid);
+				}
+				return sid;
+			} catch {
+				return null;
+			}
+		}
+
+		const sessionId = getSessionId();
+
 		function sendToGarpeCore(eventType, metadata = {}) {
-			if (!supabaseUrl || !supabaseAnonKey || !tenantSlug) return;
+			if (!supabaseUrl || !supabaseAnonKey || !tenantSlug || isIgnored)
+				return;
 
 			const payload = {
 				p_tenant_slug: tenantSlug,
 				p_event_type: eventType,
 				p_path: window.location.pathname,
-				p_metadata: metadata,
+				p_metadata: {
+					session_id: sessionId,
+					...metadata,
+				},
 			};
 
 			if (isLocal) {
@@ -43,21 +76,44 @@ const supabaseAnonKey =
 			}).catch(() => {});
 		}
 
-		// 1. Registrar vista de página al cargar (incluyendo UTMs si vienen de Meta Ads)
-		const params = new URLSearchParams(window.location.search);
-		sendToGarpeCore("page_view", {
-			referrer: document.referrer || null,
-			utm_source: params.get("utm_source"),
-			utm_medium: params.get("utm_medium"),
-			utm_campaign: params.get("utm_campaign"),
-		});
+		// 1. Registrar vista de página (deduplicando recargas < 30s en la misma ruta)
+		function trackPageView() {
+			const path = window.location.pathname;
+			const now = Date.now();
+			try {
+				const last = JSON.parse(
+					window.sessionStorage.getItem("garpe_last_pv") || "null",
+				);
+				if (last && last.path === path && now - last.ts < 30000) {
+					return;
+				}
+				window.sessionStorage.setItem(
+					"garpe_last_pv",
+					JSON.stringify({ path, ts: now }),
+				);
+			} catch {
+				// Continuar si sessionStorage no está disponible
+			}
+
+			const params = new URLSearchParams(window.location.search);
+			sendToGarpeCore("page_view", {
+				referrer: document.referrer || null,
+				utm_source: params.get("utm_source"),
+				utm_medium: params.get("utm_medium"),
+				utm_campaign: params.get("utm_campaign"),
+			});
+		}
+
+		trackPageView();
 
 		// 2. Listener de clics (GTM + GARPE Core)
 		document.addEventListener("click", function (event) {
+			if (!(event.target instanceof Element)) return;
 			const trackElement = event.target.closest("[data-track]");
 			if (!trackElement) return;
 
 			const trackValue = trackElement.getAttribute("data-track");
+			if (!trackValue) return;
 
 			// Mantener GTM / GA4 intacto
 			window.dataLayer = window.dataLayer || [];
