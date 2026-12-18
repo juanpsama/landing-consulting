@@ -1,33 +1,39 @@
 ---
 // src/components/LegalDocument.astro
 import Layout from "../layouts/Layout.astro";
-import { getEntry, render } from "astro:content";
-import { ui } from "../i18n/ui";
+import { render, type CollectionEntry } from "astro:content";
+import { ui, type Lang } from "../i18n/ui";
+import { getLegalPath, type LegalId } from "../i18n/routes";
 
 export interface Props {
-	entryId: string;
-	fallbackTitle: string;
+	lang: Lang;
+	legalId: LegalId;
+	legalDoc: CollectionEntry<"legal">;
 }
 
-const { entryId, fallbackTitle } = Astro.props;
-const legalDoc = await getEntry("legal", entryId);
-const t = ui.es;
+const { lang, legalId, legalDoc } = Astro.props;
+const alternatePaths = {
+	es: getLegalPath(legalId, "es"),
+	en: getLegalPath(legalId, "en"),
+};
+const t = ui[lang] ?? ui.es;
+const { Content } = await render(legalDoc);
 
-const rendered = legalDoc ? await render(legalDoc) : null;
-const Content = rendered?.Content;
-const pageTitle = legalDoc?.data.title ?? fallbackTitle;
-const lastUpdated = legalDoc?.data.lastUpdated;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const homeHref = `${base}/${lang}/`;
+const backLabel = lang === "en" ? "Back to home" : "Volver al inicio";
+const dateLocale = lang === "en" ? "en-US" : "es-MX";
 ---
 
-<Layout lang="es" title={pageTitle}>
+<Layout lang={lang} title={legalDoc.data.title} alternatePaths={alternatePaths}>
 	<main class="max-w-3xl mx-auto py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
 		<div class="mb-8">
 			<a
-				href="/"
+				href={homeHref}
 				class="inline-flex items-center gap-1.5 text-sm font-medium text-steel no-underline hover:text-ink transition-colors"
 			>
 				<i class="ph-bold ph-arrow-left text-sm" aria-hidden="true"></i>
-				<span>Volver al inicio</span>
+				<span>{backLabel}</span>
 			</a>
 		</div>
 
@@ -36,26 +42,22 @@ const lastUpdated = legalDoc?.data.lastUpdated;
 				Legal · Grupo GARPE
 			</span>
 			<h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink mb-3">
-				{pageTitle}
+				{legalDoc.data.title}
 			</h1>
-			{
-				lastUpdated && (
-					<p class="text-sm text-steel m-0">
-						{t["legal.lastUpdated"]}:{" "}
-						{lastUpdated.toLocaleDateString("es-MX", {
-							year: "numeric",
-							month: "long",
-							day: "numeric",
-						})}
-					</p>
-				)
-			}
+			<p class="text-sm text-steel m-0">
+				{t["legal.lastUpdated"]}:{" "}
+				{legalDoc.data.lastUpdated.toLocaleDateString(dateLocale, {
+					year: "numeric",
+					month: "long",
+					day: "numeric",
+				})}
+			</p>
 		</header>
 
 		<article
 			class="prose prose-slate max-w-none prose-headings:font-semibold prose-headings:text-ink prose-headings:tracking-tight prose-p:text-charcoal prose-p:leading-relaxed prose-li:text-charcoal prose-a:text-brand-green-deep prose-a:no-underline hover:prose-a:underline"
 		>
-			{Content && <Content />}
+			<Content />
 		</article>
 	</main>
 </Layout>

@@ -3,7 +3,13 @@
 import { ui } from "../i18n/ui";
 import landingData from "../data/landing.json";
 import ContactForm from "./ContactForm";
+import type { ServiceId } from "../i18n/routes";
 
+export interface Props {
+	initialBranch?: ServiceId;
+}
+
+const { initialBranch } = Astro.props;
 const lang = (Astro.currentLocale ?? "es") as keyof typeof ui;
 const copy = ui[lang].contactForm;
 const sectionCopy = landingData[lang].contact;
@@ -43,6 +49,7 @@ const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? "529610000000";
 			<ContactForm
 				copy={copy}
 				lang={lang}
+				initialBranch={initialBranch}
 				supabaseUrl={supabaseUrl}
 				supabaseAnonKey={supabaseAnonKey}
 				bookingUrl={bookingUrl}

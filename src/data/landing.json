@@ -64,6 +64,7 @@
 			"label": "Soluciones",
 			"headline": "Cuatro frentes tecnológicos bajo un mismo equipo.",
 			"subtitle": "Desde sistemas construidos desde cero hasta la implementación de ERP e integración de datos.",
+			"detailsCta": "Ver detalles",
 			"cardCta": "Evaluar este servicio",
 			"items": [
 				{
@@ -217,10 +218,10 @@
 				{
 					"title": "Soluciones",
 					"links": [
-						{ "label": "Software a medida", "href": "#servicios" },
-						{ "label": "Odoo", "href": "#servicios" },
-						{ "label": "Web y E-commerce", "href": "#servicios" },
-						{ "label": "Integraciones y BI", "href": "#servicios" }
+						{ "label": "Software a medida", "href": "/es/servicios/software-a-medida" },
+						{ "label": "Odoo", "href": "/es/servicios/odoo" },
+						{ "label": "Web y E-commerce", "href": "/es/servicios/web-y-ecommerce" },
+						{ "label": "Integraciones y BI", "href": "/es/servicios/integraciones-y-bi" }
 					]
 				},
 				{
@@ -235,9 +236,9 @@
 				{
 					"title": "Legal",
 					"links": [
-						{ "label": "Aviso de privacidad", "href": "/aviso-de-privacidad" },
-						{ "label": "Política de cookies", "href": "/politica-de-cookies" },
-						{ "label": "Términos y condiciones", "href": "/terminos-y-condiciones" }
+						{ "label": "Aviso de privacidad", "href": "/es/legal/aviso-de-privacidad" },
+						{ "label": "Política de cookies", "href": "/es/legal/politica-de-cookies" },
+						{ "label": "Términos y condiciones", "href": "/es/legal/terminos-y-condiciones" }
 					]
 				}
 			],
@@ -309,6 +310,7 @@
 			"label": "Solutions",
 			"headline": "Four technical fronts under one team.",
 			"subtitle": "From systems built from scratch to ERP implementation and data integration.",
+			"detailsCta": "View details",
 			"cardCta": "Evaluate this service",
 			"items": [
 				{
@@ -462,10 +464,10 @@
 				{
 					"title": "Solutions",
 					"links": [
-						{ "label": "Custom software", "href": "#servicios" },
-						{ "label": "Odoo", "href": "#servicios" },
-						{ "label": "Web & E-commerce", "href": "#servicios" },
-						{ "label": "Integrations & BI", "href": "#servicios" }
+						{ "label": "Custom software", "href": "/en/services/custom-software" },
+						{ "label": "Odoo", "href": "/en/services/odoo" },
+						{ "label": "Web & E-commerce", "href": "/en/services/web-and-ecommerce" },
+						{ "label": "Integrations & BI", "href": "/en/services/integrations-and-bi" }
 					]
 				},
 				{
@@ -480,9 +482,9 @@
 				{
 					"title": "Legal",
 					"links": [
-						{ "label": "Privacy Policy", "href": "/aviso-de-privacidad" },
-						{ "label": "Cookie Policy", "href": "/politica-de-cookies" },
-						{ "label": "Terms & Conditions", "href": "/terminos-y-condiciones" }
+						{ "label": "Privacy Policy", "href": "/en/legal/privacy-policy" },
+						{ "label": "Cookie Policy", "href": "/en/legal/cookie-policy" },
+						{ "label": "Terms & Conditions", "href": "/en/legal/terms-of-service" }
 					]
 				}
 			],

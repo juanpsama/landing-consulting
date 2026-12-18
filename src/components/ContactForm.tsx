@@ -9,6 +9,7 @@ type ContactMode = "neutral" | "phone" | "email";
 interface Props {
   copy: ContactFormCopy;
   lang: Lang;
+  initialBranch?: Branch;
   supabaseUrl: string;
   supabaseAnonKey: string;
   bookingUrl: string;
@@ -39,6 +40,7 @@ const isValidEmail = (val: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
 export default function ContactForm({
   copy,
   lang,
+  initialBranch,
   supabaseUrl,
   supabaseAnonKey,
   bookingUrl,
@@ -56,7 +58,7 @@ export default function ContactForm({
   const [countryCode, setCountryCode] = useState("+52");
 
   // Pasos 2 - 5
-  const [branch, setBranch] = useState<Branch | null>(null);
+  const [branch, setBranch] = useState<Branch | null>(initialBranch ?? null);
   const [contextOption, setContextOption] = useState("");
   const [notes, setNotes] = useState("");
   const [urgency, setUrgency] = useState("");

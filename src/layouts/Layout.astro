@@ -5,8 +5,8 @@ import NavBar from "../components/NavBar.astro";
 import Footer from "../components/Footer.astro";
 import GoogleTagManager from "../components/reusable/GoogleTagManager.astro";
 import GarpeCoreAnalytics from "../components/reusable/GarpeCoreAnalytics.astro";
-import { ui, defaultLang } from "../i18n/ui";
-import { getRelativeLocaleUrl } from "astro:i18n";
+import { ui, type Lang } from "../i18n/ui";
+import { resolveLocalizedPath } from "../i18n/routes";
 import { generateOrganizationSchema } from "../utils/schemaBuilder";
 import seoData from "../data/seo.json";
 export interface Props {
@@ -14,9 +14,15 @@ export interface Props {
 	title?: string;
 	description?: string;
 	image?: string;
+	alternatePaths?: {
+		es: string;
+		en: string;
+	};
+	structuredData?: Record<string, unknown>;
 }
 
-const { lang, title, description, image } = Astro.props;
+const { lang, title, description, image, alternatePaths, structuredData } =
+	Astro.props;
 
 const finalLang =
 	(lang as keyof typeof ui) ??
@@ -39,21 +45,24 @@ const imageType = isPng ? "image/png" : "image/jpeg";
 const imageWidth = isPng ? "2400" : "2752";
 const imageHeight = isPng ? "1400" : "1536";
 
-const getAlternateUrl = (targetLang: string) => {
-	const currentLang = Astro.currentLocale || defaultLang;
-	let path = Astro.url.pathname;
-
+const getAlternateUrl = (targetLang: Lang) => {
 	const base =
-		import.meta.env.BASE_URL === "/" ? "" : import.meta.env.BASE_URL;
+		import.meta.env.BASE_URL === "/"
+			? ""
+			: import.meta.env.BASE_URL.replace(/\/$/, "");
 
+	if (alternatePaths?.[targetLang]) {
+		const targetPath = alternatePaths[targetLang];
+		const fullPath = base ? `${base}${targetPath}` : targetPath;
+		return new URL(fullPath, domain).href;
+	}
+
+	let path = Astro.url.pathname;
 	if (base && path.startsWith(base)) {
 		path = path.slice(base.length);
 	}
 
-	const regex = new RegExp(`^/${currentLang}(/|$)`);
-	const cleanPath = path.replace(regex, "/");
-
-	const localizedPath = getRelativeLocaleUrl(targetLang, cleanPath);
+	const localizedPath = resolveLocalizedPath(path, targetLang);
 	const fullPath = base ? `${base}${localizedPath}` : localizedPath;
 
 	return new URL(fullPath, domain).href;
@@ -115,6 +124,14 @@ const jsonLdSchema = generateOrganizationSchema(seoData, t, finalLang);
 			type="application/ld+json"
 			set:html={JSON.stringify(jsonLdSchema)}
 		/>
+		{
+			structuredData && (
+				<script
+					type="application/ld+json"
+					set:html={JSON.stringify(structuredData)}
+				/>
+			)
+		}
 	</head>
 	<body>
 		<GoogleTagManager id={GTM_ID} part="body" />

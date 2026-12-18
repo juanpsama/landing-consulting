@@ -1,9 +1,12 @@
 ---
 // src/components/ServicesSection.astro
 import landingData from "../data/landing.json";
+import { getServicePath, type ServiceId } from "../i18n/routes";
+import type { Lang } from "../i18n/ui";
 
-const lang = (Astro.currentLocale ?? "es") as keyof typeof landingData;
+const lang = (Astro.currentLocale ?? "es") as Lang;
 const services = landingData[lang].services;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <section
@@ -31,66 +34,80 @@ const services = landingData[lang].services;
 
 		<div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
 			{
-				services.items.map((service) => (
-					<article
-						class:list={[
-							"flex flex-col justify-between rounded-xl bg-canvas p-6 sm:p-8 transition-shadow duration-200",
-							service.featured
-								? "border-2 border-primary shadow-[0_8px_24px_rgba(10,10,10,0.08)]"
-								: "border border-hairline hover:shadow-sm",
-						]}
-					>
-						<div>
-							<div class="mb-5">
-								<span
-									class:list={[
-										"inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border",
-										service.featured
-											? "bg-primary border-primary text-canvas"
-											: "bg-surface border-hairline text-ink",
-									]}
-								>
-									<i class={`ph ${service.icon} text-2xl`} aria-hidden="true"></i>
-								</span>
+				services.items.map((service) => {
+					const detailHref = `${base}${getServicePath(service.id as ServiceId, lang)}`;
+					return (
+						<article
+							class:list={[
+								"group relative flex flex-col justify-between rounded-xl bg-canvas p-6 sm:p-8 transition-all duration-200",
+								service.featured
+									? "border-2 border-primary shadow-[0_8px_24px_rgba(10,10,10,0.08)]"
+									: "border border-hairline hover:border-steel/40 hover:shadow-sm",
+							]}
+						>
+							<div>
+								<div class="mb-5">
+									<span
+										class:list={[
+											"inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border",
+											service.featured
+												? "bg-primary border-primary text-canvas"
+												: "bg-surface border-hairline text-ink",
+										]}
+									>
+										<i class={`ph ${service.icon} text-2xl`} aria-hidden="true"></i>
+									</span>
+								</div>
+
+								<h3 class="text-xl font-semibold text-ink leading-snug">
+									<a
+										href={detailHref}
+										data-track={`service-card-detail-${service.id}`}
+										class="text-ink no-underline group-hover:text-brand-green-deep transition-colors after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-green rounded-sm"
+									>
+										{service.title}
+									</a>
+								</h3>
+
+								<p class="mt-2.5 text-sm sm:text-base text-charcoal leading-relaxed">
+									{service.description}
+								</p>
+
+								<ul class="mt-5 space-y-2.5 list-none p-0 m-0">
+									{service.bullets.map((bullet) => (
+										<li class="flex items-start gap-2.5 text-sm text-steel leading-snug">
+											<i
+												class="ph-bold ph-check text-brand-green-deep text-base shrink-0 mt-0.5"
+												aria-hidden="true"
+											></i>
+											<span>{bullet}</span>
+										</li>
+									))}
+								</ul>
 							</div>
 
-							<h3 class="text-xl font-semibold text-ink leading-snug">
-								{service.title}
-							</h3>
+							<div class="mt-7 pt-5 border-t border-hairline/80 flex flex-wrap items-center justify-between gap-3">
+								<span class="inline-flex items-center gap-1.5 text-sm font-medium text-steel group-hover:text-ink transition-colors">
+									<span>{services.detailsCta}</span>
+									<i
+										class="ph ph-arrow-up-right text-sm transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+										aria-hidden="true"
+									></i>
+								</span>
 
-							<p class="mt-2.5 text-sm sm:text-base text-charcoal leading-relaxed">
-								{service.description}
-							</p>
-
-							<ul class="mt-5 space-y-2.5 list-none p-0 m-0">
-								{service.bullets.map((bullet) => (
-									<li class="flex items-start gap-2.5 text-sm text-steel leading-snug">
-										<i
-											class="ph-bold ph-check text-brand-green-deep text-base shrink-0 mt-0.5"
-											aria-hidden="true"
-										></i>
-										<span>{bullet}</span>
-									</li>
-								))}
-							</ul>
-						</div>
-
-						<div class="mt-7 pt-5 border-t border-hairline/80">
-							<a
-								href="#contacto"
-								data-preselect-branch={service.branch}
-								data-track={`service-cta-${service.id}`}
-								class="inline-flex items-center gap-1.5 text-sm font-medium text-ink no-underline hover:text-brand-green-deep transition-colors group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-green rounded-sm"
-							>
-								<span>{services.cardCta}</span>
-								<i
-									class="ph-bold ph-arrow-right text-sm transition-transform duration-150 group-hover:translate-x-0.5"
-									aria-hidden="true"
-								></i>
-							</a>
-						</div>
-					</article>
-				))
+								<a
+									href="#contacto"
+									data-preselect-branch={service.branch}
+									data-track={`service-cta-${service.id}`}
+									class="relative z-10 inline-flex items-center gap-1.5 rounded-pill border border-hairline bg-surface px-4 py-2 text-xs sm:text-sm font-medium text-ink no-underline hover:bg-primary hover:text-canvas hover:border-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green"
+								>
+									<span>{services.cardCta}</span>
+									<i class="ph-bold ph-arrow-right text-xs" aria-hidden="true"></i>
+								</a>
+							</div>
+						</article>
+					);
+				})
 			}
 		</div>
 	</div>

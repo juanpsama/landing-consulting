@@ -1,0 +1,352 @@
+---
+// src/components/ServiceDetailPage.astro
+import Layout from "../layouts/Layout.astro";
+import ContactSection from "./ContactSection.astro";
+import servicePagesData from "../data/service-pages.json";
+import seoData from "../data/seo.json";
+import { getServicePath, type ServiceId } from "../i18n/routes";
+import type { Lang } from "../i18n/ui";
+
+export interface Props {
+	lang: Lang;
+	serviceId: ServiceId;
+}
+
+const { lang, serviceId } = Astro.props;
+const localeData = servicePagesData[lang];
+const copy = localeData.ui;
+const service = localeData.services[serviceId];
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const homeUrl = `${base}/${lang}/`;
+
+const alternatePaths = {
+	es: getServicePath(serviceId, "es"),
+	en: getServicePath(serviceId, "en"),
+};
+
+const otherServices = (Object.keys(localeData.services) as ServiceId[])
+	.filter((id) => id !== serviceId)
+	.map((id) => ({
+		...localeData.services[id],
+		href: `${base}${getServicePath(id, lang)}`,
+	}));
+
+const serviceSchema = {
+	"@context": "https://schema.org",
+	"@type": "Service",
+	name: service.seo.title,
+	description: service.seo.description,
+	serviceType: service.eyebrow,
+	areaServed: {
+		"@type": "Country",
+		name: "Mexico",
+	},
+	provider: {
+		"@type": "Organization",
+		name: seoData.business_name,
+		url: `https://${seoData.domain}`,
+	},
+};
+---
+
+<Layout
+	lang={lang}
+	title={service.seo.title}
+	description={service.seo.description}
+	alternatePaths={alternatePaths}
+	structuredData={serviceSchema}
+>
+	<main>
+		<!-- Hero del servicio -->
+		<section
+			id="inicio"
+			class="py-14 sm:py-20 lg:py-24 bg-canvas border-b border-hairline/70"
+		>
+			<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+				<nav
+					aria-label="Breadcrumb"
+					class="mb-8 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-steel"
+				>
+					<a href={homeUrl} class="text-steel no-underline hover:text-ink transition-colors">
+						{copy.breadcrumbHome}
+					</a>
+					<i class="ph ph-caret-right text-xs" aria-hidden="true"></i>
+					<a
+						href={`${homeUrl}#servicios`}
+						class="text-steel no-underline hover:text-ink transition-colors"
+					>
+						{copy.breadcrumbSolutions}
+					</a>
+					<i class="ph ph-caret-right text-xs" aria-hidden="true"></i>
+					<span class="font-medium text-ink" aria-current="page">
+						{service.eyebrow}
+					</span>
+				</nav>
+
+				<div class="flex items-center gap-3 mb-5">
+					<span class="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary text-canvas shrink-0">
+						<i class={`ph ${service.icon} text-2xl`} aria-hidden="true"></i>
+					</span>
+					<span class="text-xs font-semibold uppercase tracking-[0.08em] text-brand-green-deep">
+						{service.eyebrow}
+					</span>
+				</div>
+
+				<h1
+					class="text-[clamp(2rem,4.2vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-ink max-w-[22ch]"
+				>
+					{service.headline}
+				</h1>
+
+				<p class="mt-5 text-base sm:text-lg text-charcoal leading-relaxed max-w-[60ch]">
+					{service.subtitle}
+				</p>
+
+				<div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+					<a
+						href="#contacto"
+						data-track={`service-hero-cta-${service.id}`}
+						class="inline-flex items-center justify-center gap-2 bg-primary text-canvas text-sm sm:text-base font-medium px-6 py-3.5 rounded-pill no-underline shadow-sm hover:bg-charcoal transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green"
+					>
+						<span>{copy.primaryCta}</span>
+						<i class="ph-bold ph-arrow-right text-base" aria-hidden="true"></i>
+					</a>
+
+					<a
+						href="#alcance"
+						class="inline-flex items-center justify-center gap-2 bg-canvas text-ink text-sm sm:text-base font-medium px-6 py-3.5 rounded-pill no-underline border border-hairline hover:bg-surface transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green"
+					>
+						<span>{copy.secondaryCta}</span>
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Problemas que resuelve -->
+		<section
+			aria-labelledby="problems-heading"
+			class="py-16 lg:py-20 bg-surface border-b border-hairline/70"
+		>
+			<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+				<header class="max-w-2xl mb-10">
+					<span class="inline-block text-xs font-semibold uppercase tracking-[0.08em] text-brand-green-deep mb-3">
+						{copy.problemsLabel}
+					</span>
+					<h2
+						id="problems-heading"
+						class="text-[26px] sm:text-[32px] font-semibold text-ink leading-[1.2] tracking-[-0.02em]"
+					>
+						{copy.problemsHeading}
+					</h2>
+				</header>
+
+				<ul class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 list-none p-0 m-0">
+					{
+						service.problems.map((problem) => (
+							<li class="flex items-start gap-3.5 rounded-xl border border-hairline bg-canvas p-5">
+								<span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface border border-hairline text-ink mt-0.5">
+									<i class="ph-bold ph-warning-circle text-sm" aria-hidden="true"></i>
+								</span>
+								<span class="text-sm sm:text-base text-charcoal leading-relaxed">
+									{problem}
+								</span>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
+
+		<!-- Alcance y entregables -->
+		<section
+			id="alcance"
+			aria-labelledby="deliverables-heading"
+			class="py-16 lg:py-20 bg-canvas border-b border-hairline/70"
+		>
+			<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+				<header class="max-w-2xl mb-10">
+					<span class="inline-block text-xs font-semibold uppercase tracking-[0.08em] text-brand-green-deep mb-3">
+						{copy.deliverablesLabel}
+					</span>
+					<h2
+						id="deliverables-heading"
+						class="text-[26px] sm:text-[32px] font-semibold text-ink leading-[1.2] tracking-[-0.02em]"
+					>
+						{copy.deliverablesHeading}
+					</h2>
+				</header>
+
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+					{
+						service.deliverables.map((item) => (
+							<div class="rounded-xl border border-hairline bg-canvas p-6">
+								<div class="flex items-start gap-3">
+									<span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-green/20 text-brand-green-deep mt-0.5">
+										<i class="ph-bold ph-check text-sm" aria-hidden="true"></i>
+									</span>
+									<div>
+										<h3 class="text-base sm:text-lg font-semibold text-ink leading-snug">
+											{item.title}
+										</h3>
+										<p class="mt-2 text-sm text-steel leading-relaxed">
+											{item.description}
+										</p>
+									</div>
+								</div>
+							</div>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- Casos de uso -->
+		<section
+			aria-labelledby="use-cases-heading"
+			class="py-16 lg:py-20 bg-surface border-b border-hairline/70"
+		>
+			<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+				<header class="max-w-2xl mb-10">
+					<span class="inline-block text-xs font-semibold uppercase tracking-[0.08em] text-brand-green-deep mb-3">
+						{copy.useCasesLabel}
+					</span>
+					<h2
+						id="use-cases-heading"
+						class="text-[26px] sm:text-[32px] font-semibold text-ink leading-[1.2] tracking-[-0.02em]"
+					>
+						{copy.useCasesHeading}
+					</h2>
+				</header>
+
+				<ul class="grid grid-cols-1 md:grid-cols-3 gap-5 list-none p-0 m-0">
+					{
+						service.useCases.map((useCase, idx) => (
+							<li class="rounded-xl border border-hairline bg-canvas p-6">
+								<span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary text-canvas text-xs font-semibold mb-4">
+									0{idx + 1}
+								</span>
+								<p class="text-sm sm:text-base text-charcoal leading-relaxed m-0">
+									{useCase}
+								</p>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
+
+		<!-- FAQ del servicio -->
+		<section
+			aria-labelledby="service-faq-heading"
+			class="py-16 lg:py-20 bg-canvas"
+		>
+			<div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+				<header class="mb-10">
+					<span class="inline-block text-xs font-semibold uppercase tracking-[0.08em] text-brand-green-deep mb-3">
+						{copy.faqLabel}
+					</span>
+					<h2
+						id="service-faq-heading"
+						class="text-[26px] sm:text-[32px] font-semibold text-ink leading-[1.2] tracking-[-0.02em]"
+					>
+						{copy.faqHeading}
+					</h2>
+				</header>
+
+				<div class="space-y-3">
+					{
+						service.faq.map((item) => (
+							<details
+								name="service-faq-accordion"
+								class="faq-item group rounded-xl border border-hairline bg-canvas open:border-steel/40 transition-colors"
+							>
+								<summary class="flex items-center gap-3.5 px-5 sm:px-6 py-4 sm:py-5 cursor-pointer select-none text-base font-semibold text-ink leading-snug focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green rounded-xl">
+									<i
+										class="ph-bold ph-caret-right text-steel text-base shrink-0 transition-transform duration-200 group-open:rotate-90"
+										aria-hidden="true"
+									></i>
+									<span>{item.question}</span>
+								</summary>
+								<div class="px-5 sm:px-6 pb-5 pt-0 pl-12 sm:pl-14 text-sm sm:text-base text-charcoal leading-relaxed">
+									{item.answer}
+								</div>
+							</details>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- Embudo interactivo de diagnóstico con rama preseleccionada -->
+		<ContactSection initialBranch={service.branch as ServiceId} />
+
+		<!-- Otras soluciones (Internal linking) -->
+		<section
+			aria-labelledby="other-services-heading"
+			class="py-14 lg:py-16 bg-surface border-t border-hairline/70"
+		>
+			<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+				<header class="mb-8">
+					<span class="inline-block text-xs font-semibold uppercase tracking-[0.08em] text-brand-green-deep mb-2">
+						{copy.otherServicesLabel}
+					</span>
+					<h2
+						id="other-services-heading"
+						class="text-xl sm:text-2xl font-semibold text-ink leading-snug"
+					>
+						{copy.otherServicesHeading}
+					</h2>
+				</header>
+
+				<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+					{
+						otherServices.map((other) => (
+							<a
+								href={other.href}
+								class="group flex items-start gap-3.5 rounded-xl border border-hairline bg-canvas p-5 no-underline hover:border-primary/40 hover:shadow-xs transition-all"
+							>
+								<span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface border border-hairline text-ink">
+									<i class={`ph ${other.icon} text-xl`} aria-hidden="true"></i>
+								</span>
+								<div class="min-w-0">
+									<div class="text-sm font-semibold text-ink group-hover:text-brand-green-deep transition-colors">
+										{other.eyebrow}
+									</div>
+									<p class="mt-1 text-xs text-steel line-clamp-2 m-0">
+										{other.headline}
+									</p>
+								</div>
+							</a>
+						))
+					}
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>
+
+<script>
+	if (!Object.hasOwn(HTMLDetailsElement.prototype, "name")) {
+		document.addEventListener(
+			"toggle",
+			(event) => {
+				const details = event.target;
+				if (
+					!(details instanceof HTMLDetailsElement) ||
+					!details.open ||
+					!details.hasAttribute("name")
+				) {
+					return;
+				}
+				const groupName = CSS.escape(details.getAttribute("name") ?? "");
+				document
+					.querySelectorAll<HTMLDetailsElement>(`details[name="${groupName}"]`)
+					.forEach((other) => {
+						if (other !== details) other.open = false;
+					});
+			},
+			{ capture: true },
+		);
+	}
+</script>
