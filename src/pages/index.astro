@@ -7,6 +7,7 @@ import AboutSection from "../components/AboutSection.astro";
 import ServicesSection from "../components/ServicesSection.astro";
 import ProcessSection from "../components/ProcessSection.astro";
 import WhyUsSection from "../components/WhyUsSection.astro";
+import TestimonialsIsland from "../components/TestimonialsIsland.astro";
 import FaqSection from "../components/FaqSection.astro";
 import ContactSection from "../components/ContactSection.astro";
 import { ui } from "../i18n/ui";
@@ -21,6 +22,7 @@ const lang = (Astro.currentLocale ?? "es") as keyof typeof ui;
 		<ServicesSection />
 		<ProcessSection />
 		<WhyUsSection />
+		<TestimonialsIsland server:defer lang={lang} limit={6} />
 		<FaqSection />
 		<ContactSection />
 	</main>

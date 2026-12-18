@@ -1,0 +1,245 @@
+---
+// src/components/TestimonialsIsland.astro
+import landingData from "../data/landing.json";
+import type { Lang } from "../i18n/ui";
+import type { ServiceId } from "../i18n/routes";
+
+export interface Props {
+	lang: Lang;
+	serviceSlug?: ServiceId;
+	featuredOnly?: boolean;
+	limit?: number;
+}
+
+interface PublicTestimonial {
+	id: string;
+	author_name: string;
+	author_role: string | null;
+	author_company: string | null;
+	author_avatar_url: string | null;
+	quote: string;
+	locale: string;
+	original_locale: string;
+	rating: number;
+	source: string;
+	service_slug: string | null;
+	featured: boolean;
+	display_order: number;
+	external_url: string | null;
+	published_at: string | null;
+}
+
+const {
+	lang = "es",
+	serviceSlug,
+	featuredOnly = false,
+	limit = 6,
+} = Astro.props;
+
+const copy = landingData[lang]?.testimonials ?? landingData.es.testimonials;
+
+// Cache corto en edge para reflejar nuevas reseñas casi al instante sin golpear BD en cada visita
+Astro.response.headers.set(
+	"Cache-Control",
+	"public, s-maxage=60, stale-while-revalidate=300",
+);
+
+const supabaseUrl = import.meta.env.PUBLIC_GARPE_CORE_SUPABASE_URL ?? "";
+const supabaseAnonKey =
+	import.meta.env.PUBLIC_GARPE_CORE_SUPABASE_ANON_KEY ?? "";
+
+let testimonials: PublicTestimonial[] = [];
+
+if (supabaseUrl && supabaseAnonKey) {
+	try {
+		const res = await fetch(
+			`${supabaseUrl}/rest/v1/rpc/get_public_testimonials`,
+			{
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+					apikey: supabaseAnonKey,
+					Authorization: `Bearer ${supabaseAnonKey}`,
+				},
+				body: JSON.stringify({
+					p_tenant_slug: "grupogarpe",
+					p_locale: lang,
+					p_service_slug: serviceSlug ?? null,
+					p_featured_only: featuredOnly,
+					p_limit: limit,
+				}),
+			},
+		);
+
+		if (res.ok) {
+			const data = await res.json();
+			if (Array.isArray(data)) {
+				testimonials = data.filter(
+					(item): item is PublicTestimonial =>
+						Boolean(item && typeof item.quote === "string" && item.quote.trim()),
+				);
+			}
+		}
+	} catch {
+		// Fallo silencioso: no rompe la landing si garpe-core no responde temporalmente
+		testimonials = [];
+	}
+}
+
+const isSingle = testimonials.length === 1;
+const isServiceContext = Boolean(serviceSlug);
+const sectionLabel = isServiceContext ? copy.serviceLabel : copy.label;
+const sectionHeadline = isServiceContext ? copy.serviceHeadline : copy.headline;
+---
+
+{
+	testimonials.length > 0 && (
+		<section
+			id={isServiceContext ? undefined : copy.id}
+			aria-labelledby="testimonials-heading"
+			class="py-16 lg:py-24 bg-canvas border-t border-hairline/70"
+		>
+			<div
+				class:list={[
+					"mx-auto px-4 sm:px-6 lg:px-8",
+					isServiceContext ? "max-w-5xl" : "max-w-7xl",
+				]}
+			>
+				<header
+					class:list={[
+						"mb-10 lg:mb-12",
+						isSingle ? "max-w-3xl mx-auto text-center" : "max-w-2xl",
+					]}
+				>
+					<span class="inline-block text-xs font-semibold uppercase tracking-[0.08em] text-brand-green-deep mb-3">
+						{sectionLabel}
+					</span>
+					<h2
+						id="testimonials-heading"
+						class="text-[26px] sm:text-[32px] lg:text-[36px] font-semibold text-ink leading-[1.2] tracking-[-0.02em]"
+					>
+						{sectionHeadline}
+					</h2>
+				</header>
+
+				{isSingle ? (
+					<div class="max-w-3xl mx-auto">
+						{testimonials.map((item) => {
+							const stars = Math.max(1, Math.min(5, Math.round(item.rating || 5)));
+							const meta = [item.author_role, item.author_company]
+								.filter(Boolean)
+								.join(" · ");
+							const sourceLabel =
+								item.source === "google"
+									? copy.verifiedSource.google
+									: copy.verifiedSource.direct;
+
+							return (
+								<figure class="rounded-xl border border-hairline bg-surface/60 p-7 sm:p-10 m-0">
+									<div class="flex items-center justify-between gap-4 mb-5">
+										<div
+											class="inline-flex items-center gap-1 text-brand-gold"
+											aria-label={`${stars} / 5`}
+										>
+											{Array.from({ length: stars }).map(() => (
+												<i class="ph-fill ph-star text-base" aria-hidden="true" />
+											))}
+										</div>
+										<i
+											class="ph-fill ph-quotes text-2xl text-hairline"
+											aria-hidden="true"
+										/>
+									</div>
+
+									<blockquote
+										lang={item.locale || lang}
+										class="text-lg sm:text-xl font-medium text-ink leading-relaxed m-0"
+									>
+										“{item.quote}”
+									</blockquote>
+
+									<figcaption class="mt-6 pt-5 border-t border-hairline/80 flex flex-wrap items-center justify-between gap-3">
+										<div>
+											<div class="text-sm sm:text-base font-semibold text-ink">
+												{item.author_name}
+											</div>
+											{meta && <div class="text-xs sm:text-sm text-steel">{meta}</div>}
+										</div>
+
+										{item.external_url ? (
+											<a
+												href={item.external_url}
+												target="_blank"
+												rel="noopener noreferrer"
+												class="inline-flex items-center gap-1.5 text-xs font-medium text-steel no-underline hover:text-ink transition-colors"
+											>
+												<i
+													class="ph-bold ph-seal-check text-brand-green-deep text-sm"
+													aria-hidden="true"
+												/>
+												<span>{sourceLabel}</span>
+											</a>
+										) : (
+											<span class="inline-flex items-center gap-1.5 text-xs font-medium text-steel">
+												<i
+													class="ph-bold ph-seal-check text-brand-green-deep text-sm"
+													aria-hidden="true"
+												/>
+												<span>{sourceLabel}</span>
+											</span>
+										)}
+									</figcaption>
+								</figure>
+							);
+						})}
+					</div>
+				) : (
+					<div
+						class:list={[
+							"grid grid-cols-1 gap-6",
+							testimonials.length === 2
+								? "md:grid-cols-2"
+								: "md:grid-cols-2 lg:grid-cols-3",
+						]}
+					>
+						{testimonials.map((item) => {
+							const stars = Math.max(1, Math.min(5, Math.round(item.rating || 5)));
+							const meta = [item.author_role, item.author_company]
+								.filter(Boolean)
+								.join(" · ");
+
+							return (
+								<figure class="flex flex-col justify-between rounded-xl border border-hairline bg-surface/50 p-6 m-0">
+									<div>
+										<div
+											class="inline-flex items-center gap-1 text-brand-gold mb-4"
+											aria-label={`${stars} / 5`}
+										>
+											{Array.from({ length: stars }).map(() => (
+												<i class="ph-fill ph-star text-sm" aria-hidden="true" />
+											))}
+										</div>
+
+										<blockquote
+											lang={item.locale || lang}
+											class="text-sm sm:text-base text-charcoal leading-relaxed m-0"
+										>
+											“{item.quote}”
+										</blockquote>
+									</div>
+
+									<figcaption class="mt-6 pt-4 border-t border-hairline/80">
+										<div class="text-sm font-semibold text-ink">
+											{item.author_name}
+										</div>
+										{meta && <div class="text-xs text-steel mt-0.5">{meta}</div>}
+									</figcaption>
+								</figure>
+							);
+						})}
+					</div>
+				)}
+			</div>
+		</section>
+	)
+}

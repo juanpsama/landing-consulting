@@ -172,6 +172,17 @@
 				"Base en Tuxtla Gutiérrez, Chiapas, con operación remota en todo México"
 			]
 		},
+		"testimonials": {
+			"id": "testimonios",
+			"label": "Testimonios",
+			"headline": "Resultados reales en la operación de nuestros clientes.",
+			"serviceLabel": "Experiencia real",
+			"serviceHeadline": "Lo que opinan clientes que contrataron esta solución.",
+			"verifiedSource": {
+				"google": "Reseña verificada en Google",
+				"direct": "Cliente verificado"
+			}
+		},
 		"faq": {
 			"id": "faq",
 			"label": "Preguntas frecuentes",
@@ -417,6 +428,17 @@
 				"Continuous post-launch support and maintenance",
 				"Based in Tuxtla Gutiérrez, Chiapas, serving all of Mexico remotely"
 			]
+		},
+		"testimonials": {
+			"id": "testimonios",
+			"label": "Testimonials",
+			"headline": "Real results across our clients' operations.",
+			"serviceLabel": "Client feedback",
+			"serviceHeadline": "What clients who chose this solution say.",
+			"verifiedSource": {
+				"google": "Verified Google review",
+				"direct": "Verified client"
+			}
 		},
 		"faq": {
 			"id": "faq",

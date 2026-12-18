@@ -2,6 +2,7 @@
 // src/components/ServiceDetailPage.astro
 import Layout from "../layouts/Layout.astro";
 import ContactSection from "./ContactSection.astro";
+import TestimonialsIsland from "./TestimonialsIsland.astro";
 import servicePagesData from "../data/service-pages.json";
 import seoData from "../data/seo.json";
 import { getServicePath, type ServiceId } from "../i18n/routes";
@@ -235,6 +236,14 @@ const serviceSchema = {
 				</ul>
 			</div>
 		</section>
+
+		<!-- Testimonios reales del servicio (Server Island en tiempo real) -->
+		<TestimonialsIsland
+			server:defer
+			lang={lang}
+			serviceSlug={service.branch as ServiceId}
+			limit={3}
+		/>
 
 		<!-- FAQ del servicio -->
 		<section
