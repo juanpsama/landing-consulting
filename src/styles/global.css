@@ -81,6 +81,9 @@
 	--hero-sky-from-rgb: 135, 168, 200;
 	--hero-sky-to-rgb: 245, 233, 216;
 	--warm-white-rgb: 250, 245, 240;
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+	--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @layer base {
@@ -173,5 +176,155 @@ body {
 			opacity: 0;
 			translate: 0 -0.5rem;
 		}
+	}
+}
+
+/* Motion utilities (ContactForm funnel & tactile press feedback) */
+.funnel-result-badge {
+	opacity: 1;
+	transform: scale(1);
+	transition:
+		transform 280ms var(--ease-out),
+		opacity 220ms var(--ease-out);
+
+	@starting-style {
+		opacity: 0;
+		transform: scale(0.85);
+	}
+}
+
+.funnel-result-body {
+	opacity: 1;
+	transform: translateY(0);
+	transition:
+		transform 240ms var(--ease-out) 60ms,
+		opacity 240ms var(--ease-out) 60ms;
+
+	@starting-style {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+
+.funnel-step-enter {
+	opacity: 1;
+	transform: translateX(0);
+	transition:
+		transform 200ms var(--ease-out),
+		opacity 180ms var(--ease-out);
+
+	@starting-style {
+		opacity: 0;
+		transform: translateX(10px);
+	}
+}
+
+.funnel-step-enter[data-direction="backward"] {
+	@starting-style {
+		opacity: 0;
+		transform: translateX(-10px);
+	}
+}
+
+.funnel-prefix-enter {
+	opacity: 1;
+	transform: scale(1);
+	transform-origin: left center;
+	transition:
+		transform 180ms var(--ease-out),
+		opacity 160ms var(--ease-out);
+
+	@starting-style {
+		opacity: 0;
+		transform: scale(0.95);
+	}
+}
+
+.funnel-error-enter {
+	opacity: 1;
+	transform: translateY(0);
+	transition:
+		transform 160ms var(--ease-out),
+		opacity 140ms var(--ease-out);
+
+	@starting-style {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+}
+
+.press-cta {
+	transition:
+		transform 140ms var(--ease-out),
+		background-color 180ms var(--ease-out),
+		border-color 180ms var(--ease-out),
+		box-shadow 180ms var(--ease-out),
+		color 180ms var(--ease-out);
+}
+
+.press-cta:active:not(:disabled) {
+	transform: scale(0.97);
+}
+
+.press-option {
+	transition:
+		transform 140ms var(--ease-out),
+		background-color 160ms var(--ease-out),
+		border-color 160ms var(--ease-out);
+}
+
+.press-option:active:not(:disabled) {
+	transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.hover-lift:hover:not(:disabled) {
+		transform: translateY(-2px);
+		box-shadow: 0 4px 12px rgba(10, 10, 10, 0.1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.funnel-result-badge,
+	.funnel-result-body {
+		transform: none;
+		transition: opacity 160ms var(--ease-out);
+
+		@starting-style {
+			opacity: 0;
+			transform: none;
+		}
+	}
+
+	.funnel-step-enter,
+	.funnel-step-enter[data-direction="backward"],
+	.funnel-prefix-enter {
+		transform: none;
+		transition: opacity 120ms var(--ease-out);
+
+		@starting-style {
+			opacity: 0;
+			transform: none;
+		}
+	}
+
+	.funnel-error-enter {
+		transform: none;
+		transition: opacity 100ms var(--ease-out);
+
+		@starting-style {
+			opacity: 0;
+			transform: none;
+		}
+	}
+
+	.press-cta:active:not(:disabled),
+	.press-option:active:not(:disabled) {
+		transform: scale(0.99);
+		transition-duration: 100ms;
+	}
+
+	.hover-lift:hover:not(:disabled) {
+		transform: none;
 	}
 }

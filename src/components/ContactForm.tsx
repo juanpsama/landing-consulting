@@ -47,7 +47,13 @@ export default function ContactForm({
   whatsappNumber,
 }: Props) {
   const [step, setStep] = useState<number>(1); // 1..5, 6 = resultado
+  const [direction, setDirection] = useState<"forward" | "backward">("forward");
   const [loading, setLoading] = useState(false);
+
+  function goToStep(nextStep: number) {
+    setDirection(nextStep < step ? "backward" : "forward");
+    setStep(nextStep);
+  }
   const [errorMsg, setErrorMsg] = useState("");
   const [leadId, setLeadId] = useState<string | null>(null);
 
@@ -168,7 +174,7 @@ export default function ContactForm({
     }
 
     setLoading(false);
-    setStep(2);
+    goToStep(2);
   }
 
   function buildBookingUrl(selectedBudget: string) {
@@ -256,7 +262,7 @@ export default function ContactForm({
         }),
       });
 
-      setStep(6);
+      goToStep(6);
     } catch {
       setErrorMsg(copy.errors.submitFailed);
     } finally {
@@ -301,26 +307,28 @@ export default function ContactForm({
         : buildBookingUrl(budget);
 
     return (
-      <div class="text-center py-6 space-y-5">
-        <div class="w-12 h-12 rounded-full bg-brand-green/15 text-brand-green flex items-center justify-center mx-auto">
+      <div key="step-6" class="text-center py-6 space-y-5">
+        <div class="funnel-result-badge w-12 h-12 rounded-full bg-brand-green/15 text-brand-green flex items-center justify-center mx-auto">
           <i class="ph-bold ph-check text-2xl"></i>
         </div>
-        <h3 class="text-2xl font-semibold text-ink">{title}</h3>
-        <p class="text-charcoal max-w-md mx-auto leading-relaxed">{resCopy.desc}</p>
-        <div class="pt-2">
-          <a
-            href={ctaHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 bg-brand-green text-primary font-semibold rounded-lg py-3 px-6 text-base transition-all duration-200 hover:shadow-md hover:-translate-y-0.5"
-          >
-            {resultType === "whatsapp" ? (
-              <i class="ph-fill ph-whatsapp-logo text-xl" aria-hidden="true"></i>
-            ) : (
-              <i class="ph-bold ph-calendar-check text-lg"></i>
-            )}
-            {resCopy.cta}
-          </a>
+        <div class="funnel-result-body space-y-5">
+          <h3 class="text-2xl font-semibold text-ink">{title}</h3>
+          <p class="text-charcoal max-w-md mx-auto leading-relaxed">{resCopy.desc}</p>
+          <div class="pt-2">
+            <a
+              href={ctaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="press-cta hover-lift inline-flex items-center justify-center gap-2 bg-brand-green text-primary font-semibold rounded-lg py-3 px-6 text-base"
+            >
+              {resultType === "whatsapp" ? (
+                <i class="ph-fill ph-whatsapp-logo text-xl" aria-hidden="true"></i>
+              ) : (
+                <i class="ph-bold ph-calendar-check text-lg"></i>
+              )}
+              {resCopy.cta}
+            </a>
+          </div>
         </div>
       </div>
     );
@@ -337,7 +345,7 @@ export default function ContactForm({
               type="button"
               onClick={() => {
                 setErrorMsg("");
-                setStep((s) => Math.max(1, s - 1));
+                goToStep(Math.max(1, step - 1));
               }}
               class="inline-flex items-center gap-1 hover:text-ink transition-colors cursor-pointer"
             >
@@ -356,7 +364,12 @@ export default function ContactForm({
 
       {/* PASO 1: Contacto */}
       {step === 1 && (
-        <form onSubmit={handleStep1Submit} class="space-y-4">
+        <form
+          key="step-1"
+          data-direction={direction}
+          onSubmit={handleStep1Submit}
+          class="funnel-step-enter space-y-4"
+        >
           <div>
             <label class="block text-sm font-medium text-ink mb-1.5" for="lead-name">
               {copy.step1.nameLabel} <span class="text-brand-error">*</span>
@@ -382,7 +395,7 @@ export default function ContactForm({
                   aria-label="Lada"
                   value={countryCode}
                   onChange={(e) => setCountryCode((e.target as HTMLSelectElement).value)}
-                  class="bg-canvas text-ink border border-hairline rounded-md px-2.5 h-11 text-sm outline-none focus:border-brand-green shrink-0"
+                  class="funnel-prefix-enter bg-canvas text-ink border border-hairline rounded-md px-2.5 h-11 text-sm outline-none focus:border-brand-green shrink-0"
                 >
                   {COUNTRY_CODES.map((c) => (
                     <option key={c.code} value={c.code}>
@@ -404,12 +417,16 @@ export default function ContactForm({
             </div>
           </div>
 
-          {errorMsg && <p class="text-sm font-medium text-brand-error">{errorMsg}</p>}
+          {errorMsg && (
+            <p role="alert" class="funnel-error-enter text-sm font-medium text-brand-error">
+              {errorMsg}
+            </p>
+          )}
 
           <button
             type="submit"
             disabled={loading}
-            class="bg-brand-green text-primary font-semibold w-full rounded-lg py-3 px-6 text-sm transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+            class="press-cta hover-lift bg-brand-green text-primary font-semibold w-full rounded-lg py-3 px-6 text-sm disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
           >
             {loading ? (
               <i class="ph-bold ph-circle-notch animate-spin text-base"></i>
@@ -425,7 +442,7 @@ export default function ContactForm({
 
       {/* PASO 2: Intención principal */}
       {step === 2 && (
-        <div class="space-y-3">
+        <div key="step-2" data-direction={direction} class="funnel-step-enter space-y-3">
           <h3 class="text-lg font-semibold text-ink mb-4">{copy.step2.question}</h3>
           {(Object.keys(copy.step2.options) as Branch[]).map((key) => {
             const opt = copy.step2.options[key];
@@ -438,9 +455,9 @@ export default function ContactForm({
                   setBranch(key);
                   setContextOption("");
                   setNotes("");
-                  setStep(3);
+                  goToStep(3);
                 }}
-                class={`w-full text-left p-4 rounded-lg border transition-all cursor-pointer ${
+                class={`press-option w-full text-left p-4 rounded-lg border cursor-pointer ${
                   selected
                     ? "border-brand-green bg-brand-green/5"
                     : "border-hairline hover:border-brand-green/60 bg-canvas"
@@ -456,7 +473,7 @@ export default function ContactForm({
 
       {/* PASO 3: Contexto dinámico */}
       {step === 3 && branch && (
-        <div class="space-y-3">
+        <div key="step-3" data-direction={direction} class="funnel-step-enter space-y-3">
           <h3 class="text-lg font-semibold text-ink mb-4">{copy.step3[branch].question}</h3>
           {copy.step3[branch].options.map((opt) => {
             const selected = contextOption === opt.id;
@@ -467,9 +484,9 @@ export default function ContactForm({
                 type="button"
                 onClick={() => {
                   setContextOption(opt.id);
-                  if (!hasNotes) setStep(4);
+                  if (!hasNotes) goToStep(4);
                 }}
-                class={`w-full text-left p-4 rounded-lg border transition-all cursor-pointer ${
+                class={`press-option w-full text-left p-4 rounded-lg border cursor-pointer ${
                   selected
                     ? "border-brand-green bg-brand-green/5"
                     : "border-hairline hover:border-brand-green/60 bg-canvas"
@@ -491,8 +508,8 @@ export default function ContactForm({
               <button
                 type="button"
                 disabled={!contextOption}
-                onClick={() => setStep(4)}
-                class="bg-brand-green text-primary font-semibold w-full rounded-lg py-3 px-6 text-sm transition-all disabled:opacity-40 cursor-pointer"
+                onClick={() => goToStep(4)}
+                class="press-cta hover-lift bg-brand-green text-primary font-semibold w-full rounded-lg py-3 px-6 text-sm disabled:opacity-40 cursor-pointer"
               >
                 {copy.steps.next}
               </button>
@@ -503,7 +520,7 @@ export default function ContactForm({
 
       {/* PASO 4: Urgencia */}
       {step === 4 && (
-        <div class="space-y-3">
+        <div key="step-4" data-direction={direction} class="funnel-step-enter space-y-3">
           <h3 class="text-lg font-semibold text-ink mb-4">{copy.step4.question}</h3>
           {copy.step4.options.map((opt) => (
             <button
@@ -511,9 +528,9 @@ export default function ContactForm({
               type="button"
               onClick={() => {
                 setUrgency(opt.id);
-                setStep(5);
+                goToStep(5);
               }}
-              class={`w-full text-left p-4 rounded-lg border transition-all cursor-pointer ${
+              class={`press-option w-full text-left p-4 rounded-lg border cursor-pointer ${
                 urgency === opt.id
                   ? "border-brand-green bg-brand-green/5"
                   : "border-hairline hover:border-brand-green/60 bg-canvas"
@@ -527,7 +544,7 @@ export default function ContactForm({
 
       {/* PASO 5: Presupuesto dinámico */}
       {step === 5 && (
-        <div class="space-y-3">
+        <div key="step-5" data-direction={direction} class="funnel-step-enter space-y-3">
           <h3 class="text-lg font-semibold text-ink mb-4">{copy.step5.question}</h3>
           {budgetRanges.map((opt) => (
             <button
@@ -535,7 +552,7 @@ export default function ContactForm({
               type="button"
               disabled={loading}
               onClick={() => handleFinish(opt.id)}
-              class="w-full text-left p-4 rounded-lg border border-hairline hover:border-brand-green/60 bg-canvas transition-all disabled:opacity-50 flex items-center justify-between cursor-pointer"
+              class="press-option w-full text-left p-4 rounded-lg border border-hairline hover:border-brand-green/60 bg-canvas disabled:opacity-50 flex items-center justify-between cursor-pointer"
             >
               <span class="font-medium text-ink">{opt.label}</span>
               {loading && budget === opt.id && (
@@ -543,7 +560,11 @@ export default function ContactForm({
               )}
             </button>
           ))}
-          {errorMsg && <p class="text-sm font-medium text-brand-error pt-2">{errorMsg}</p>}
+          {errorMsg && (
+            <p role="alert" class="funnel-error-enter text-sm font-medium text-brand-error pt-2">
+              {errorMsg}
+            </p>
+          )}
         </div>
       )}
     </div>
