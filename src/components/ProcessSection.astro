@@ -1,0 +1,63 @@
+---
+// src/components/ProcessSection.astro
+import landingData from "../data/landing.json";
+
+const lang = (Astro.currentLocale ?? "es") as keyof typeof landingData;
+const process = landingData[lang].process;
+---
+
+<section
+	id={process.id}
+	aria-labelledby="process-heading"
+	class="py-16 lg:py-24 bg-surface border-y border-hairline/70"
+>
+	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+		<header class="max-w-2xl mb-12 lg:mb-16">
+			<span
+				class="inline-block text-xs font-semibold uppercase tracking-[0.08em] text-brand-green-deep mb-3"
+			>
+				{process.label}
+			</span>
+			<h2
+				id="process-heading"
+				class="text-[28px] sm:text-[34px] lg:text-[36px] font-semibold text-ink leading-[1.2] tracking-[-0.02em]"
+			>
+				{process.headline}
+			</h2>
+			<p class="mt-3.5 text-base sm:text-lg text-charcoal leading-relaxed">
+				{process.subtitle}
+			</p>
+		</header>
+
+		<ol
+			class="relative grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-5 list-none p-0 m-0"
+		>
+			{
+				process.steps.map((step, index) => (
+					<li class="relative flex flex-row lg:flex-col gap-4 lg:gap-0 rounded-xl bg-canvas border border-hairline p-5 sm:p-6">
+						<div class="flex flex-col lg:flex-row lg:items-center gap-3 shrink-0 lg:mb-4">
+							<span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary text-canvas text-xs font-semibold tracking-wider shrink-0">
+								{step.number}
+							</span>
+							{index < process.steps.length - 1 && (
+								<span
+									aria-hidden="true"
+									class="hidden lg:block h-px flex-1 bg-hairline"
+								/>
+							)}
+						</div>
+
+						<div>
+							<h3 class="text-base font-semibold text-ink leading-snug">
+								{step.title}
+							</h3>
+							<p class="mt-2 text-sm text-steel leading-relaxed">
+								{step.description}
+							</p>
+						</div>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>

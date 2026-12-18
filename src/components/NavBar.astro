@@ -1,85 +1,179 @@
 ---
-import { ui } from "../i18n/ui";
+// src/components/NavBar.astro
+import landingData from "../data/landing.json";
 import LanguageToggle from "./LanguageToggle.astro";
 
-const lang = (Astro.currentLocale ?? "es") as keyof typeof ui;
-const t = ui[lang];
+const lang = (Astro.currentLocale ?? "es") as keyof typeof landingData;
+const header = landingData[lang].header;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const homeUrl = `${base}/${lang}/`;
+
+const pathname = Astro.url.pathname.replace(/\/$/, "");
+const isLandingPage =
+	pathname === "" ||
+	pathname === base ||
+	pathname === `${base}/${lang}` ||
+	pathname === `/${lang}`;
+
+const resolveAnchor = (href: string) =>
+	href.startsWith("#") && !isLandingPage ? `${homeUrl}${href}` : href;
 ---
 
-<nav
-  id="navbar"
-  class="nav-hidden fixed top-0 left-0 right-0 z-sticky h-16 bg-canvas border-b border-hairline flex items-center px-6"
+<header
+	id="site-header"
+	class="sticky top-0 z-sticky w-full bg-canvas/90 backdrop-blur-md border-b border-hairline/80 transition-shadow duration-200"
 >
-  <a href={homeUrl} class="flex items-center gap-2.5 text-ink font-semibold text-lg no-underline mr-10" aria-label="Grupo Garpe - Inicio">
-    <img src="/favicon.svg" alt="Grupo Garpe Logo" class="w-8 h-8 rounded-lg object-contain shadow-2xs shrink-0" />
-    <span>Grupo GARPE</span>
-  </a>
-  <div class="hidden sm:flex items-center gap-8">
-    <a
-      href={homeUrl + "#services"}
-      class="text-steel text-sm font-medium no-underline hover:text-ink transition-colors"
-      >{t["nav.solutions"]}
-    </a>
-    <a
-      href={homeUrl + "#blog"}
-      class="text-steel text-sm font-medium no-underline hover:text-ink transition-colors"
-      >{t["nav.blog"]}
-    </a>
-    <a
-      href={homeUrl + "#contact"}
-      class="text-steel text-sm font-medium no-underline hover:text-ink transition-colors"
-      >{t["nav.contact"]}
-    </a>
-    <a
-      href={homeUrl + "#customers"}
-      class="text-steel text-sm font-medium no-underline hover:text-ink transition-colors"
-      >{t["nav.customers"]}
-    </a>
-  </div>
-  <div class="ml-auto">
-    <LanguageToggle />
-  </div>
-</nav>
+	<div
+		class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
+	>
+		<!-- Logo -->
+		<a
+			href={resolveAnchor("#inicio")}
+			class="flex items-center gap-2.5 text-ink font-semibold text-base sm:text-lg tracking-tight no-underline shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-green rounded-md"
+			aria-label={header.logoAriaLabel}
+		>
+			<img
+				src="/favicon.svg"
+				alt=""
+				aria-hidden="true"
+				class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg object-contain shadow-2xs shrink-0"
+			/>
+			<span>{header.logo}</span>
+		</a>
 
-<style>
-  #navbar {
-    transition: transform 1s ease, opacity 0.3s ease;
-  }
-  #navbar.nav-hidden {
-    transform: translateY(-100%);
-    opacity: 0;
-    pointer-events: none;
-  }
-</style>
+		<!-- Navegación centrada (Desktop) -->
+		<nav
+			aria-label={header.navAriaLabel}
+			class="hidden lg:flex items-center justify-center gap-7"
+		>
+			{
+				header.links.map((link) => (
+					<a
+						href={resolveAnchor(link.href)}
+						data-track={`header-nav-${link.href.replace("#", "")}`}
+						class="text-sm font-medium text-steel no-underline hover:text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-green rounded-sm"
+					>
+						{link.label}
+					</a>
+				))
+			}
+		</nav>
+
+		<!-- Acciones derecha -->
+		<div class="flex items-center gap-2.5 shrink-0">
+			<div class="hidden sm:block">
+				<LanguageToggle />
+			</div>
+
+			<a
+				href={resolveAnchor(header.cta.href)}
+				data-track="header-cta-diagnostico"
+				class="hidden md:inline-flex items-center justify-center bg-primary text-canvas text-sm font-medium px-5 py-2.5 rounded-pill no-underline hover:bg-charcoal transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green"
+			>
+				{header.cta.label}
+			</a>
+
+			<!-- Botón menú móvil -->
+			<button
+				id="mobile-menu-btn"
+				type="button"
+				popovertarget="mobile-nav-menu"
+				popovertargetaction="toggle"
+				aria-controls="mobile-nav-menu"
+				aria-expanded="false"
+				aria-label={header.menuButtonLabel}
+				style="anchor-name: --mobile-menu-btn;"
+				class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-hairline bg-canvas text-ink hover:bg-surface transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green"
+			>
+				<i class="ph-bold ph-list text-xl" aria-hidden="true"></i>
+			</button>
+		</div>
+	</div>
+
+	<!-- Menú móvil (Native Popover API con fallback) -->
+	<div
+		id="mobile-nav-menu"
+		popover="auto"
+		class="mobile-nav-popover lg:hidden rounded-xl border border-hairline bg-canvas p-4 shadow-xl"
+	>
+		<nav aria-label={header.navAriaLabel}>
+			<ul class="flex flex-col gap-1 list-none m-0 p-0">
+				{
+					header.links.map((link) => (
+						<li>
+							<a
+								href={resolveAnchor(link.href)}
+								data-mobile-nav-link
+								class="flex items-center justify-between px-3 py-2.5 rounded-lg text-base font-medium text-ink no-underline hover:bg-surface transition-colors"
+							>
+								<span>{link.label}</span>
+								<i
+									class="ph ph-arrow-right text-sm text-steel"
+									aria-hidden="true"
+								/>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+
+			<div class="mt-4 pt-4 border-t border-hairline flex flex-col gap-3">
+				<a
+					href={resolveAnchor(header.cta.href)}
+					data-mobile-nav-link
+					data-track="mobile-header-cta-diagnostico"
+					class="inline-flex items-center justify-center w-full bg-primary text-canvas text-sm font-semibold px-5 py-3 rounded-pill no-underline hover:bg-charcoal transition-colors"
+				>
+					{header.cta.label}
+				</a>
+				<div class="flex justify-center sm:hidden">
+					<LanguageToggle />
+				</div>
+			</div>
+		</nav>
+	</div>
+</header>
 
 <script>
-  const navbar = document.getElementById("navbar") as HTMLElement | null;
-  let hideTimer: ReturnType<typeof setTimeout> | undefined;
+	const headerEl = document.getElementById("site-header");
+	const menuBtn = document.getElementById("mobile-menu-btn");
+	const menuPopover = document.getElementById("mobile-nav-menu");
 
-  function onScroll() {
-    navbar?.classList.remove("nav-hidden");
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => {
-      navbar?.classList.add("nav-hidden");
-    }, 2500);
-  }
+	// Sombra sutil al hacer scroll
+	const onScroll = () => {
+		if (!headerEl) return;
+		headerEl.classList.toggle("shadow-sm", window.scrollY > 12);
+	};
+	window.addEventListener("scroll", onScroll, { passive: true });
+	onScroll();
 
-  window.addEventListener("scroll", onScroll, { passive: true });
+	if (menuBtn && menuPopover) {
+		const supportsPopover = Object.hasOwn(HTMLElement.prototype, "popover");
 
-  window.addEventListener(
-    "mousemove",
-    (e) => {
-      if (e.clientY < 150) {
-        navbar?.classList.remove("nav-hidden");
-        clearTimeout(hideTimer);
-        hideTimer = setTimeout(() => {
-          navbar?.classList.add("nav-hidden");
-        }, 2500);
-      }
-    },
-    { passive: true },
-  );
+		if (supportsPopover) {
+			menuPopover.addEventListener("toggle", (event) => {
+				const isOpen = (event as ToggleEvent).newState === "open";
+				menuBtn.setAttribute("aria-expanded", String(isOpen));
+			});
+		} else {
+			// Fallback ligero para navegadores sin Popover API
+			menuBtn.addEventListener("click", () => {
+				const isOpen = menuPopover.classList.toggle("is-open");
+				menuBtn.setAttribute("aria-expanded", String(isOpen));
+			});
+		}
+
+		// Cerrar el menú móvil al hacer clic en cualquier enlace interno
+		menuPopover.querySelectorAll("[data-mobile-nav-link]").forEach((link) => {
+			link.addEventListener("click", () => {
+				if (supportsPopover && menuPopover.matches(":popover-open")) {
+					menuPopover.hidePopover();
+				} else {
+					menuPopover.classList.remove("is-open");
+					menuBtn.setAttribute("aria-expanded", "false");
+				}
+			});
+		});
+	}
 </script>

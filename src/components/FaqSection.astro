@@ -1,0 +1,78 @@
+---
+// src/components/FaqSection.astro
+import landingData from "../data/landing.json";
+
+const lang = (Astro.currentLocale ?? "es") as keyof typeof landingData;
+const faq = landingData[lang].faq;
+---
+
+<section
+	id={faq.id}
+	aria-labelledby="faq-heading"
+	class="py-16 lg:py-24 bg-surface border-t border-hairline/70"
+>
+	<div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+		<header class="mb-10 lg:mb-12">
+			<span
+				class="inline-block text-xs font-semibold uppercase tracking-[0.08em] text-brand-green-deep mb-3"
+			>
+				{faq.label}
+			</span>
+			<h2
+				id="faq-heading"
+				class="text-[28px] sm:text-[34px] lg:text-[36px] font-semibold text-ink leading-[1.2] tracking-[-0.02em]"
+			>
+				{faq.headline}
+			</h2>
+		</header>
+
+		<div class="space-y-3">
+			{
+				faq.items.map((item) => (
+					<details
+						name="faq-accordion"
+						class="faq-item group rounded-xl border border-hairline bg-canvas open:border-steel/40 transition-colors"
+					>
+						<summary class="flex items-center gap-3.5 px-5 sm:px-6 py-4 sm:py-5 cursor-pointer select-none text-base sm:text-[17px] font-semibold text-ink leading-snug focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green rounded-xl">
+							<i
+								class="ph-bold ph-caret-right text-steel text-base shrink-0 transition-transform duration-200 group-open:rotate-90"
+								aria-hidden="true"
+							></i>
+							<span>{item.question}</span>
+						</summary>
+						<div class="px-5 sm:px-6 pb-5 pt-0 pl-12 sm:pl-14 text-sm sm:text-base text-charcoal leading-relaxed">
+							{item.answer}
+						</div>
+					</details>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<script>
+	// Fallback para navegadores sin soporte nativo de <details name="...">
+	if (!Object.hasOwn(HTMLDetailsElement.prototype, "name")) {
+		document.addEventListener(
+			"toggle",
+			(event) => {
+				const details = event.target;
+				if (
+					!(details instanceof HTMLDetailsElement) ||
+					!details.open ||
+					!details.hasAttribute("name")
+				) {
+					return;
+				}
+
+				const groupName = CSS.escape(details.getAttribute("name") ?? "");
+				document
+					.querySelectorAll<HTMLDetailsElement>(`details[name="${groupName}"]`)
+					.forEach((other) => {
+						if (other !== details) other.open = false;
+					});
+			},
+			{ capture: true },
+		);
+	}
+</script>

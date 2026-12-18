@@ -7,7 +7,6 @@ import GoogleTagManager from "../components/reusable/GoogleTagManager.astro";
 import GarpeCoreAnalytics from "../components/reusable/GarpeCoreAnalytics.astro";
 import { ui, defaultLang } from "../i18n/ui";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import WhatsappButton from "../components/WhatsappButton.astro";
 import { generateOrganizationSchema } from "../utils/schemaBuilder";
 import seoData from "../data/seo.json";
 export interface Props {
@@ -119,7 +118,6 @@ const jsonLdSchema = generateOrganizationSchema(seoData, t, finalLang);
 	</head>
 	<body>
 		<GoogleTagManager id={GTM_ID} part="body" />
-		<WhatsappButton area_code="+52" whatsapp="9612401220" />
 		<NavBar />
 		<slot />
 

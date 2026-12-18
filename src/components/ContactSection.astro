@@ -1,10 +1,12 @@
 ---
 // src/components/ContactSection.astro
 import { ui } from "../i18n/ui";
+import landingData from "../data/landing.json";
 import ContactForm from "./ContactForm";
 
 const lang = (Astro.currentLocale ?? "es") as keyof typeof ui;
 const copy = ui[lang].contactForm;
+const sectionCopy = landingData[lang].contact;
 
 const supabaseUrl = import.meta.env.PUBLIC_GARPE_CORE_SUPABASE_URL ?? "";
 const supabaseAnonKey =
@@ -15,17 +17,29 @@ const bookingUrl =
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? "529610000000";
 ---
 
-<section id="contact" class="py-16 lg:py-24 bg-surface">
-	<div class="max-w-3xl mx-auto px-6 lg:px-8">
-		<header class="text-center mb-8">
-			<h2 class="text-[28px] lg:text-[36px] font-semibold text-ink leading-tight">
-				{copy.title}
+<section
+	id={sectionCopy.id}
+	aria-labelledby="contact-heading"
+	class="py-16 lg:py-24 bg-canvas border-t border-hairline/70"
+>
+	<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+		<header class="text-center mb-10">
+			<span
+				class="inline-block text-xs font-semibold uppercase tracking-[0.08em] text-brand-green-deep mb-3"
+			>
+				{sectionCopy.label}
+			</span>
+			<h2
+				id="contact-heading"
+				class="text-[28px] sm:text-[34px] lg:text-[36px] font-semibold text-ink leading-[1.2] tracking-[-0.02em]"
+			>
+				{sectionCopy.headline}
 			</h2>
-			<p class="mt-3 text-lg text-charcoal max-w-[54ch] mx-auto leading-relaxed">
-				{copy.subtitle}
+			<p class="mt-3.5 text-base sm:text-lg text-charcoal max-w-[54ch] mx-auto leading-relaxed">
+				{sectionCopy.subtitle}
 			</p>
 		</header>
-		<div class="bg-canvas rounded-lg p-6 sm:p-8 border border-hairline shadow-sm">
+		<div class="bg-canvas rounded-xl p-6 sm:p-8 border border-hairline shadow-sm">
 			<ContactForm
 				copy={copy}
 				lang={lang}

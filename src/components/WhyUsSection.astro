@@ -1,0 +1,49 @@
+---
+// src/components/WhyUsSection.astro
+import landingData from "../data/landing.json";
+
+const lang = (Astro.currentLocale ?? "es") as keyof typeof landingData;
+const whyUs = landingData[lang].whyUs;
+---
+
+<section
+	id={whyUs.id}
+	aria-labelledby="why-us-heading"
+	class="py-16 lg:py-24 bg-canvas"
+>
+	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+		<header class="max-w-2xl mb-12 lg:mb-14">
+			<span
+				class="inline-block text-xs font-semibold uppercase tracking-[0.08em] text-brand-green-deep mb-3"
+			>
+				{whyUs.label}
+			</span>
+			<h2
+				id="why-us-heading"
+				class="text-[28px] sm:text-[34px] lg:text-[36px] font-semibold text-ink leading-[1.2] tracking-[-0.02em]"
+			>
+				{whyUs.headline}
+			</h2>
+			<p class="mt-3.5 text-base sm:text-lg text-charcoal leading-relaxed">
+				{whyUs.subtitle}
+			</p>
+		</header>
+
+		<ul
+			class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 list-none p-0 m-0"
+		>
+			{
+				whyUs.points.map((point) => (
+					<li class="flex items-start gap-3.5 rounded-xl border border-hairline bg-surface/50 p-5 sm:p-6">
+						<span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-green/20 text-brand-green-deep mt-0.5">
+							<i class="ph-bold ph-check text-sm" aria-hidden="true"></i>
+						</span>
+						<span class="text-sm sm:text-base font-medium text-ink leading-snug">
+							{point}
+						</span>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>

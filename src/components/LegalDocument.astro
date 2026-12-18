@@ -1,0 +1,61 @@
+---
+// src/components/LegalDocument.astro
+import Layout from "../layouts/Layout.astro";
+import { getEntry, render } from "astro:content";
+import { ui } from "../i18n/ui";
+
+export interface Props {
+	entryId: string;
+	fallbackTitle: string;
+}
+
+const { entryId, fallbackTitle } = Astro.props;
+const legalDoc = await getEntry("legal", entryId);
+const t = ui.es;
+
+const rendered = legalDoc ? await render(legalDoc) : null;
+const Content = rendered?.Content;
+const pageTitle = legalDoc?.data.title ?? fallbackTitle;
+const lastUpdated = legalDoc?.data.lastUpdated;
+---
+
+<Layout lang="es" title={pageTitle}>
+	<main class="max-w-3xl mx-auto py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
+		<div class="mb-8">
+			<a
+				href="/"
+				class="inline-flex items-center gap-1.5 text-sm font-medium text-steel no-underline hover:text-ink transition-colors"
+			>
+				<i class="ph-bold ph-arrow-left text-sm" aria-hidden="true"></i>
+				<span>Volver al inicio</span>
+			</a>
+		</div>
+
+		<header class="mb-10 border-b border-hairline pb-8">
+			<span class="inline-block text-xs font-semibold uppercase tracking-[0.08em] text-brand-green-deep mb-2">
+				Legal · Grupo GARPE
+			</span>
+			<h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink mb-3">
+				{pageTitle}
+			</h1>
+			{
+				lastUpdated && (
+					<p class="text-sm text-steel m-0">
+						{t["legal.lastUpdated"]}:{" "}
+						{lastUpdated.toLocaleDateString("es-MX", {
+							year: "numeric",
+							month: "long",
+							day: "numeric",
+						})}
+					</p>
+				)
+			}
+		</header>
+
+		<article
+			class="prose prose-slate max-w-none prose-headings:font-semibold prose-headings:text-ink prose-headings:tracking-tight prose-p:text-charcoal prose-p:leading-relaxed prose-li:text-charcoal prose-a:text-brand-green-deep prose-a:no-underline hover:prose-a:underline"
+		>
+			{Content && <Content />}
+		</article>
+	</main>
+</Layout>

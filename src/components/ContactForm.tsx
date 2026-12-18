@@ -1,5 +1,5 @@
 // src/components/ContactForm.tsx
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 import type { ui, Lang } from "../i18n/ui";
 
 type ContactFormCopy = (typeof ui)[Lang]["contactForm"];
@@ -61,6 +61,34 @@ export default function ContactForm({
   const [notes, setNotes] = useState("");
   const [urgency, setUrgency] = useState("");
   const [budget, setBudget] = useState("");
+
+  useEffect(() => {
+    const validBranches = new Set<Branch>([
+      "platforms",
+      "erp",
+      "custom_software",
+      "tech_capabilities",
+    ]);
+
+    const applyBranch = (candidate: string | null | undefined) => {
+      if (candidate && validBranches.has(candidate as Branch)) {
+        setBranch(candidate as Branch);
+        setContextOption("");
+        setNotes("");
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    applyBranch(params.get("branch"));
+
+    const onSelectBranch = (event: Event) => {
+      const detail = (event as CustomEvent<{ branch?: string }>).detail;
+      applyBranch(detail?.branch);
+    };
+
+    window.addEventListener("garpe:select-branch", onSelectBranch);
+    return () => window.removeEventListener("garpe:select-branch", onSelectBranch);
+  }, []);
 
   async function callSupabaseRpc(fnName: string, payload: Record<string, unknown>) {
     if (!supabaseUrl || !supabaseAnonKey) return null;
@@ -285,15 +313,7 @@ export default function ContactForm({
             class="inline-flex items-center justify-center gap-2 bg-brand-green text-primary font-semibold rounded-lg py-3 px-6 text-base transition-all duration-200 hover:shadow-md hover:-translate-y-0.5"
           >
             {resultType === "whatsapp" ? (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 32 32"
-                fill="currentColor"
-                class="w-8 h-8"
-                aria-hidden="true"
-              >
-                <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.347.613 4.64 1.773 6.667L2.667 29.333l6.84-1.746A13.27 13.27 0 0 0 16.004 29.333c7.36 0 13.333-5.973 13.333-13.333S23.364 2.667 16.004 2.667zm0 24.44c-2.08 0-4.12-.56-5.893-1.613l-.427-.253-4.053 1.04 1.08-3.947-.28-.44a11.08 11.08 0 0 1-1.707-5.894c0-6.12 4.987-11.107 11.12-11.107 6.12 0 11.107 4.987 11.107 11.107 0 6.134-4.987 11.107-10.947 11.107zm6.093-8.32c-.333-.173-1.973-.973-2.28-1.08-.307-.107-.533-.173-.76.173-.227.333-.867 1.08-1.067 1.307-.2.227-.387.253-.72.08-.333-.173-1.413-.52-2.693-1.667-1-.893-1.667-1.987-1.867-2.32-.2-.333-.02-.52.147-.68.147-.147.333-.387.507-.587.173-.2.227-.333.333-.56.107-.227.053-.427-.027-.587-.08-.173-.76-1.827-1.04-2.507-.28-.667-.56-.573-.76-.587h-.653c-.227 0-.587.08-.893.427-.307.333-1.173 1.147-1.173 2.8s1.2 3.253 1.373 3.48c.173.227 2.373 3.627 5.747 5.08.8.347 1.427.547 1.92.707.8.253 1.533.213 2.107.133.64-.093 1.973-.8 2.253-1.587.28-.773.28-1.44.2-1.587-.08-.133-.307-.227-.64-.387z" />
-              </svg>
+              <i class="ph-fill ph-whatsapp-logo text-xl" aria-hidden="true"></i>
             ) : (
               <i class="ph-bold ph-calendar-check text-lg"></i>
             )}

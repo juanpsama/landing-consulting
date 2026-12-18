@@ -1,0 +1,32 @@
+---
+// src/components/AboutSection.astro
+import landingData from "../data/landing.json";
+
+const lang = (Astro.currentLocale ?? "es") as keyof typeof landingData;
+const about = landingData[lang].about;
+---
+
+<section
+	id={about.id}
+	aria-labelledby="about-heading"
+	class="py-16 lg:py-24 bg-surface border-b border-hairline/70"
+>
+	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+		<div class="max-w-3xl mx-auto">
+			<span
+				class="inline-block text-xs font-semibold uppercase tracking-[0.08em] text-brand-green-deep mb-3"
+			>
+				{about.label}
+			</span>
+			<h2
+				id="about-heading"
+				class="text-[28px] sm:text-[34px] lg:text-[36px] font-semibold text-ink leading-[1.2] tracking-[-0.02em]"
+			>
+				{about.headline}
+			</h2>
+			<p class="mt-5 text-base sm:text-lg text-charcoal leading-relaxed">
+				{about.paragraph}
+			</p>
+		</div>
+	</div>
+</section>

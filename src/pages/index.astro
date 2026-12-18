@@ -3,21 +3,25 @@
 export const prerender = true;
 import Layout from "../layouts/Layout.astro";
 import HeroSection from "../components/HeroSection.astro";
+import AboutSection from "../components/AboutSection.astro";
 import ServicesSection from "../components/ServicesSection.astro";
-import { ui } from "../i18n/ui";
+import ProcessSection from "../components/ProcessSection.astro";
+import WhyUsSection from "../components/WhyUsSection.astro";
+import FaqSection from "../components/FaqSection.astro";
 import ContactSection from "../components/ContactSection.astro";
+import { ui } from "../i18n/ui";
 
 const lang = (Astro.currentLocale ?? "es") as keyof typeof ui;
-const t = ui[lang];
 ---
 
 <Layout lang={lang}>
-	<HeroSection
-		title={t["hero.title"]}
-		subtitle={t["hero.subtitle"]}
-		cta={t["hero.cta"]}
-		services={t["hero.services"]}
-	/>
-	<ServicesSection />
-	<ContactSection />
+	<main>
+		<HeroSection />
+		<AboutSection />
+		<ServicesSection />
+		<ProcessSection />
+		<WhyUsSection />
+		<FaqSection />
+		<ContactSection />
+	</main>
 </Layout>
