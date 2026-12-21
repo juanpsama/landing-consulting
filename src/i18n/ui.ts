@@ -83,58 +83,58 @@ export const ui = {
         "question": "¿Cuál es el reto principal que quieres resolver hoy?",
         "options": {
           "platforms": {
-            "title": "Vender más y mejorar mi presencia digital",
-            "desc": "Sitios web, landing pages y tiendas en línea"
+            "title": "Vender más y mejorar mi presencia en internet",
+            "desc": "Páginas web profesionales y tiendas en línea"
           },
           "erp": {
-            "title": "Centralizar mi operación en un solo lugar",
-            "desc": "Ventas, inventario y contabilidad con Odoo"
+            "title": "Ordenar mi negocio en un solo sistema (ERP)",
+            "desc": "Ventas, inventario y facturación en un solo lugar (con Odoo)"
           },
           "custom_software": {
-            "title": "Automatizar procesos o crear software a medida",
-            "desc": "Herramientas internas, plataformas propias y automatización"
+            "title": "Ahorrar tiempo con un sistema a medida",
+            "desc": "Programas internos, apps y tareas en automático"
           },
           "tech_capabilities": {
-            "title": "Integraciones, analítica (BI), Cloud o consultoría",
-            "desc": "Conectar sistemas, dashboards de datos o migración"
+            "title": "Conectar mis programas, ver reportes o recibir asesoría",
+            "desc": "Unir herramientas actuales, gráficas claras o pasar a la nube"
           }
         }
       },
       "step3": {
         "platforms": {
-          "question": "¿Qué tipo de negocio operas?",
+          "question": "¿Qué tipo de negocio tienes?",
           "options": [
-            { "id": "services", "label": "Vendo servicios profesionales o locales (captar clientes/citas)" },
+            { "id": "services", "label": "Ofrezco servicios (quiero conseguir más clientes o citas)" },
             { "id": "products", "label": "Vendo productos (catálogo, pedidos o tienda en línea)" },
-            { "id": "b2b", "label": "Empresa B2B (sitio corporativo para proyectar autoridad)" }
+            { "id": "b2b", "label": "Vendo a otras empresas (página profesional que genere confianza)" }
           ]
         },
         "erp": {
-          "question": "¿Cómo llevas hoy tu inventario, ventas y contabilidad?",
+          "question": "¿Cómo llevas hoy tu inventario, ventas y facturación?",
           "options": [
-            { "id": "manual", "label": "Todo en Excel, libretas o chats" },
-            { "id": "disconnected", "label": "Uso varios sistemas que no se conectan entre sí" },
-            { "id": "existing_odoo", "label": "Ya uso Odoo, pero necesito optimizarlo o migrarlo" }
+            { "id": "manual", "label": "Todo en Excel, libretas o mensajes de WhatsApp" },
+            { "id": "disconnected", "label": "Uso varios programas que no se conectan entre sí" },
+            { "id": "existing_odoo", "label": "Ya uso Odoo, pero necesito mejorarlo o actualizarlo" }
           ]
         },
         "custom_software": {
           "question": "¿Qué te está quitando más tiempo hoy?",
           "options": [
             { "id": "manual_tasks", "label": "Tareas repetitivas que mi equipo hace a mano" },
-            { "id": "internal_portal", "label": "Necesito una plataforma o portal propio" },
-            { "id": "saas", "label": "Quiero lanzar un producto digital / SaaS" }
+            { "id": "internal_portal", "label": "Necesito un sistema o portal propio para mi equipo o clientes" },
+            { "id": "saas", "label": "Quiero crear una app o plataforma digital propia" }
           ],
-          "notesPlaceholder": "Opcional: cuéntanos brevemente qué proceso quieres automatizar..."
+          "notesPlaceholder": "Opcional: cuéntanos brevemente qué tarea te gustaría facilitar..."
         },
         "tech_capabilities": {
-          "question": "¿Qué capacidad técnica necesitas implementar?",
+          "question": "¿Qué te gustaría lograr con tus herramientas?",
           "options": [
-            { "id": "integrations", "label": "Integrar herramientas y APIs" },
-            { "id": "bi", "label": "Dashboards de datos / Business Intelligence" },
-            { "id": "cloud", "label": "Migración Cloud y DevOps" },
-            { "id": "consulting", "label": "Consultoría estratégica / Otro" }
+            { "id": "integrations", "label": "Conectar los programas que ya uso para no capturar doble" },
+            { "id": "bi", "label": "Ver reportes claros y en tiempo real de mi negocio" },
+            { "id": "cloud", "label": "Subir mis sistemas a la nube y mejorar su velocidad" },
+            { "id": "consulting", "label": "Recibir asesoría para elegir qué tecnología conviene" }
           ],
-          "notesPlaceholder": "Opcional: describe brevemente tu necesidad..."
+          "notesPlaceholder": "Opcional: cuéntanos brevemente qué necesitas..."
         }
       },
       "step4": {
@@ -260,58 +260,58 @@ export const ui = {
         "question": "What is the main challenge you want to solve today?",
         "options": {
           "platforms": {
-            "title": "Sell more and upgrade my digital presence",
-            "desc": "Websites, landing pages, and e-commerce stores"
+            "title": "Get more customers and improve my online presence",
+            "desc": "Business websites and online stores"
           },
           "erp": {
-            "title": "Centralize my operations in one place",
-            "desc": "Sales, inventory, and accounting with Odoo"
+            "title": "Organize my business in one system (ERP)",
+            "desc": "Sales, inventory, and invoicing in one place (powered by Odoo)"
           },
           "custom_software": {
-            "title": "Automate workflows or build custom software",
-            "desc": "Internal tools, custom platforms, and automation"
+            "title": "Save time with a custom-built tool",
+            "desc": "Internal tools, apps, and automated daily tasks"
           },
           "tech_capabilities": {
-            "title": "Integrations, BI analytics, Cloud, or consulting",
-            "desc": "Connect systems, data dashboards, or migration"
+            "title": "Connect my tools, see clear reports, or get advice",
+            "desc": "Link existing programs, simple charts, or move to the cloud"
           }
         }
       },
       "step3": {
         "platforms": {
-          "question": "What type of business do you run?",
+          "question": "What kind of business do you run?",
           "options": [
-            { "id": "services", "label": "Professional or local services (lead generation / bookings)" },
-            { "id": "products", "label": "Products (catalog, orders, or online store)" },
-            { "id": "b2b", "label": "B2B company (corporate website to build authority)" }
+            { "id": "services", "label": "I offer services (get more leads or bookings)" },
+            { "id": "products", "label": "I sell products (catalog, orders, or online store)" },
+            { "id": "b2b", "label": "I sell to other companies (professional site that builds trust)" }
           ]
         },
         "erp": {
-          "question": "How do you currently manage inventory, sales, and accounting?",
+          "question": "How do you currently track inventory, sales, and invoicing?",
           "options": [
-            { "id": "manual", "label": "Spreadsheets, notebooks, or chats" },
-            { "id": "disconnected", "label": "Multiple tools that don't talk to each other" },
-            { "id": "existing_odoo", "label": "We already use Odoo, but need optimization or migration" }
+            { "id": "manual", "label": "Spreadsheets, notebooks, or chat messages" },
+            { "id": "disconnected", "label": "Several programs that don't connect with each other" },
+            { "id": "existing_odoo", "label": "We already use Odoo, but need to improve or update it" }
           ]
         },
         "custom_software": {
-          "question": "What is taking up most of your team's time right now?",
+          "question": "What takes up most of your team's time right now?",
           "options": [
-            { "id": "manual_tasks", "label": "Repetitive manual tasks" },
-            { "id": "internal_portal", "label": "We need our own internal platform or client portal" },
-            { "id": "saas", "label": "We want to launch a digital product / SaaS" }
+            { "id": "manual_tasks", "label": "Repetitive tasks done by hand" },
+            { "id": "internal_portal", "label": "We need our own system or portal for staff or clients" },
+            { "id": "saas", "label": "We want to build our own app or digital platform" }
           ],
-          "notesPlaceholder": "Optional: briefly describe the workflow you want to automate..."
+          "notesPlaceholder": "Optional: briefly describe the task you'd like to simplify..."
         },
         "tech_capabilities": {
-          "question": "Which technical capability do you need?",
+          "question": "What would you like to improve with your tools?",
           "options": [
-            { "id": "integrations", "label": "Software & API integrations" },
-            { "id": "bi", "label": "Data dashboards / Business Intelligence" },
-            { "id": "cloud", "label": "Cloud migration & DevOps" },
-            { "id": "consulting", "label": "Strategic consulting / Other" }
+            { "id": "integrations", "label": "Connect the programs we already use to avoid double entry" },
+            { "id": "bi", "label": "See clear, live reports of my business numbers" },
+            { "id": "cloud", "label": "Move our systems to the cloud and improve speed" },
+            { "id": "consulting", "label": "Get practical advice on which tools make sense" }
           ],
-          "notesPlaceholder": "Optional: briefly describe your need..."
+          "notesPlaceholder": "Optional: briefly tell us what you need..."
         }
       },
       "step4": {

@@ -124,6 +124,30 @@ const serviceSchema = {
 			</div>
 		</section>
 
+		{"explainer" in service && service.explainer && (
+			<section
+				aria-labelledby="explainer-heading"
+				class="py-12 lg:py-16 bg-canvas border-b border-hairline/70"
+			>
+				<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+					<div class="max-w-3xl rounded-xl border border-hairline bg-surface/60 p-6 sm:p-8">
+						<span class="inline-block text-xs font-semibold uppercase tracking-[0.08em] text-brand-green-deep mb-2">
+							{service.explainer.label}
+						</span>
+						<h2
+							id="explainer-heading"
+							class="text-xl sm:text-2xl font-semibold text-ink leading-snug tracking-[-0.015em]"
+						>
+							{service.explainer.title}
+						</h2>
+						<p class="mt-3 text-sm sm:text-base text-charcoal leading-relaxed m-0">
+							{service.explainer.body}
+						</p>
+					</div>
+				</div>
+			</section>
+		)}
+
 		<!-- Problemas que resuelve -->
 		<section
 			aria-labelledby="problems-heading"

@@ -6,15 +6,15 @@
 			"primaryCta": "Iniciar diagnóstico (1 min)",
 			"secondaryCta": "Ver qué incluye",
 			"problemsLabel": "Cuándo conviene",
-			"problemsHeading": "Señales de que tu operación necesita esta solución.",
-			"deliverablesLabel": "Alcance y entregables",
-			"deliverablesHeading": "Qué diseñamos e implementamos contigo.",
-			"useCasesLabel": "Casos de uso",
-			"useCasesHeading": "Escenarios frecuentes en empresas B2B.",
+			"problemsHeading": "Señales de que tu negocio necesita esta solución.",
+			"deliverablesLabel": "Qué incluye",
+			"deliverablesHeading": "Lo que diseñamos y ponemos en marcha contigo.",
+			"useCasesLabel": "Ejemplos reales",
+			"useCasesHeading": "Cómo lo aprovechan otras empresas.",
 			"faqLabel": "Preguntas frecuentes",
 			"faqHeading": "Dudas comunes sobre este servicio.",
 			"otherServicesLabel": "Otras soluciones",
-			"otherServicesHeading": "Explora el resto de nuestras capacidades."
+			"otherServicesHeading": "Conoce las demás formas en que te podemos ayudar."
 		},
 		"services": {
 			"custom_software": {
@@ -23,52 +23,52 @@
 				"icon": "ph-desktop",
 				"seo": {
 					"title": "Desarrollo de Software a Medida para Empresas",
-					"description": "Diseñamos y construimos plataformas internas, aplicaciones web, apps móviles y automatización de flujos B2B a la medida de tu operación en México."
+					"description": "Creamos programas internos, plataformas web y apps móviles hechas a la medida de cómo trabaja tu equipo en México."
 				},
 				"eyebrow": "Software a medida",
-				"headline": "Plataformas y aplicaciones construidas alrededor de cómo opera tu equipo.",
-				"subtitle": "Cuando las hojas de cálculo o el software genérico frenan tu crecimiento, desarrollamos el sistema exacto que tu negocio necesita para escalar sin fricción.",
+				"headline": "Programas y aplicaciones hechos a la medida de cómo trabaja tu equipo.",
+				"subtitle": "Cuando las hojas de Excel o los programas genéricos ya te quedan chicos, creamos la herramienta exacta que tu negocio necesita para trabajar más rápido y sin enredos.",
 				"problems": [
-					"Tu equipo pierde horas cada semana en capturas manuales, Excel desconectados o procesos por WhatsApp.",
-					"El software comercial que probaste te obliga a cambiar procesos que ya te diferencian.",
-					"Necesitas un portal para clientes, proveedores o distribuidores con reglas propias de tu negocio.",
-					"Tienes un sistema legado lento o difícil de mantener que ya no soporta tu volumen actual."
+					"Tu equipo pierde horas cada semana capturando datos a mano en Excel o coordinándose por WhatsApp.",
+					"Los programas comerciales que probaste te obligan a cambiar tu forma de trabajar.",
+					"Necesitas un portal propio para que clientes, proveedores o distribuidores hagan pedidos o revisen estatus.",
+					"Tienes un programa viejo y lento que ya no aguanta el ritmo de tu negocio."
 				],
 				"deliverables": [
 					{
-						"title": "Sistemas empresariales B2B y B2C",
-						"description": "Portales operativos, plataformas multi-sucursal y aplicaciones web con control de roles y permisos."
+						"title": "Sistemas para vender a empresas o al público",
+						"description": "Portales internos, sistemas para varias sucursales y plataformas web con permisos claros por usuario."
 					},
 					{
-						"title": "Aplicaciones móviles y paneles administrativos",
-						"description": "Herramientas para personal en campo, ventas o supervisión sincronizadas con tu panel central."
+						"title": "Apps móviles y paneles fáciles de usar",
+						"description": "Herramientas para personal en calle, vendedores o supervisores conectadas a tu panel principal."
 					},
 					{
-						"title": "Automatización de flujos operativos",
-						"description": "Eliminación de tareas repetitivas mediante reglas de negocio, alertas y procesos automatizados."
+						"title": "Tareas repetitivas en automático",
+						"description": "Ahorra tiempo con avisos automáticos, aprobaciones rápidas y procesos sin capturas manuales."
 					},
 					{
-						"title": "Mantenimiento evolutivo y soporte técnico",
-						"description": "Acompañamiento continuo post-arranque para añadir mejoras, optimizar rendimiento y garantizar estabilidad."
+						"title": "Soporte continuo y mejoras",
+						"description": "Acompañamiento después de arrancar para agregar nuevas funciones y mantener todo trabajando bien."
 					}
 				],
 				"useCases": [
 					"Portales de pedidos y seguimiento para clientes mayoristas o distribuidores.",
-					"Sistemas internos de control operativo, órdenes de servicio y aprobaciones.",
-					"Plataformas SaaS o productos digitales propios listos para comercializar."
+					"Sistemas internos para controlar órdenes de trabajo, entregas y aprobaciones.",
+					"Aplicaciones o plataformas digitales propias listas para ofrecer a tus clientes."
 				],
 				"faq": [
 					{
-						"question": "¿Cuánto tiempo toma desarrollar un sistema a medida?",
-						"answer": "Trabajamos por etapas. Una primera versión funcional en producción suele estar lista entre 4 y 10 semanas dependiendo de la complejidad e integraciones."
+						"question": "¿Cuánto tiempo toma tener un sistema a medida?",
+						"answer": "Trabajamos por etapas. Una primera versión lista para usarse suele quedar entre 4 y 10 semanas, dependiendo de qué tan grande sea el proyecto."
 					},
 					{
-						"question": "¿El código y la plataforma son propiedad de mi empresa?",
-						"answer": "Sí. Entregamos repositorios, documentación y accesos completos a la infraestructura para que tu empresa tenga control total."
+						"question": "¿El sistema queda a nombre de mi empresa?",
+						"answer": "Sí, por completo. Te entregamos todos los accesos, archivos y documentación para que tengas el control total."
 					},
 					{
-						"question": "¿Pueden conectarlo con nuestro ERP, CRM o facturación actual?",
-						"answer": "Sí. Diseñamos el sistema desde el inicio con APIs y conectores para integrarse con herramientas como Odoo, pasarelas de pago o sistemas contables."
+						"question": "¿Se puede conectar con el programa de ventas o facturación que ya usamos?",
+						"answer": "Sí. Lo preparamos desde el inicio para conectarse con herramientas como Odoo, cobros con tarjeta o tu sistema contable."
 					}
 				]
 			},
@@ -77,53 +77,58 @@
 				"branch": "erp",
 				"icon": "ph-database",
 				"seo": {
-					"title": "Implementación y Desarrollo Odoo ERP en México",
-					"description": "Centraliza ventas, inventario, compras, facturación y operación en Odoo ERP. Diagnóstico, personalización, migración de datos y soporte continuo."
+					"title": "Sistema de Gestión Empresarial (ERP) con Odoo en México",
+					"description": "Controla ventas, inventario, compras y facturación en un solo sistema ERP adaptado a tu negocio con Odoo. Puesta en marcha, paso de datos y soporte."
 				},
-				"eyebrow": "ERP Odoo",
-				"headline": "Centraliza ventas, inventario, compras y facturación en un solo ERP.",
-				"subtitle": "Implementamos y adaptamos Odoo a la realidad operativa de tu empresa, evitando implementaciones eternas o módulos que tu equipo nunca usa.",
+				"eyebrow": "Sistema ERP",
+				"headline": "Controla ventas, inventario, compras y facturación desde un solo sistema.",
+				"subtitle": "Implementamos tu sistema de gestión empresarial (ERP) adaptando Odoo a la forma real en que trabaja tu negocio, sin proyectos eternos ni funciones que nadie usa.",
+				"explainer": {
+					"label": "En palabras sencillas",
+					"title": "¿Qué es un ERP y cómo lo resolvemos?",
+					"body": "Un ERP es un solo sistema que une todas las áreas clave de tu empresa —ventas, almacén, compras, facturación y administración— para que dejes de brincar entre hojas de Excel y programas sueltos. En Grupo GARPE entregamos ese resultado adaptando Odoo, una plataforma probada en miles de empresas, exactamente a tu forma de operar."
+				},
 				"problems": [
-					"Ventas, almacén y administración trabajan con cifras distintas y conciliar toma días.",
-					"No tienes visibilidad real de existencias por sucursal, costos o márgenes por producto.",
-					"Usas varios sistemas aislados que obligan a recapturar facturas, pedidos y entradas.",
-					"Ya tienes Odoo instalado, pero está mal configurado, lento o sin adopción del equipo."
+					"Ventas, almacén y administración tienen números distintos y cuadrarlos toma días.",
+					"No sabes con certeza cuánto producto tienes por sucursal ni cuánto estás ganando realmente.",
+					"Usas varios programas separados y tu equipo tiene que capturar facturas y pedidos dos veces.",
+					"Ya tienes un ERP (como Odoo), pero está mal configurado, lento o tu equipo no logra usarlo bien."
 				],
 				"deliverables": [
 					{
-						"title": "Diagnóstico y configuración de módulos clave",
-						"description": "Puesta en marcha ordenada de Ventas, Inventario, Compras, Facturación, CRM y Contabilidad."
+						"title": "Puesta en marcha de las áreas clave",
+						"description": "Configuración ordenada de Ventas, Inventario, Compras, Facturación, Seguimiento de clientes y Contabilidad."
 					},
 					{
-						"title": "Personalización y desarrollo a medida en Odoo",
-						"description": "Módulos propios, reportes ejecutivos, reglas de aprobación y adaptaciones a tu flujo real."
+						"title": "Adaptación a medida sobre Odoo",
+						"description": "Reportes claros, reglas de aprobación y pantallas ajustadas a tu operación diaria usando Odoo como base."
 					},
 					{
-						"title": "Migración de datos y capacitación operativa",
-						"description": "Limpieza e importación estructurada de catálogos, clientes y saldos, junto con capacitación práctica."
+						"title": "Paso de tus datos y capacitación práctica",
+						"description": "Subimos de forma ordenada tus productos, clientes y saldos, y enseñamos a tu equipo a usarlo con ejemplos reales."
 					},
 					{
-						"title": "Soporte y acompañamiento post-arranque",
-						"description": "Resolución de dudas operativas, mantenimiento preventivo y evolución conforme crece tu empresa."
+						"title": "Acompañamiento después de arrancar",
+						"description": "Resolvemos dudas del día a día, damos mantenimiento y ajustamos tu ERP conforme crece tu empresa."
 					}
 				],
 				"useCases": [
-					"Empresas distribuidoras o comercializadoras con múltiples almacenes y listas de precios.",
-					"Negocios de servicios que requieren cotizaciones, proyectos, facturación y control de cobranza.",
-					"Migraciones desde sistemas legados u optimización de instancias de Odoo existentes."
+					"Distribuidoras o tiendas con varias sucursales, almacenes y listas de precios.",
+					"Empresas de servicios que necesitan cotizar rápido, dar seguimiento a trabajos y controlar cobranza.",
+					"Negocios que ya usan Odoo pero quieren arreglarlo, ordenarlo o actualizarlo."
 				],
 				"faq": [
 					{
-						"question": "¿Trabajan con Odoo Community y Odoo Enterprise?",
-						"answer": "Sí. Evaluamos tu operación y presupuesto para recomendarte si conviene Odoo Community u Odoo Enterprise sin costos innecesarios."
+						"question": "¿Por qué implementan el ERP con Odoo?",
+						"answer": "Porque en lugar de construir desde cero funciones que todas las empresas necesitan (inventario, compras, facturación), partimos de una base sólida y probada, y solo invertimos en adaptarla a lo que hace único a tu negocio."
 					},
 					{
-						"question": "¿Cómo evitan que la implementación paralice nuestra operación?",
-						"answer": "Implementamos por fases prioritarias, validamos en ambiente de pruebas con tu equipo y realizamos un arranque acompañado."
+						"question": "¿Trabajan con la versión gratuita (Community) y la de paga (Enterprise) de Odoo?",
+						"answer": "Sí. Revisamos cómo trabaja tu empresa y tu presupuesto para recomendarte la opción que más te conviene sin pagar licencias de más."
 					},
 					{
-						"question": "¿Pueden rescatar o mejorar un Odoo que ya tenemos?",
-						"answer": "Sí. Auditamos tu instancia actual, corregimos configuraciones o desarrollos problemáticos y capacitamos nuevamente a los usuarios."
+						"question": "¿Se detiene mi operación mientras implementan el ERP?",
+						"answer": "No. Avanzamos por etapas, primero probamos todo contigo en un ambiente de prueba y te acompañamos el día del arranque."
 					}
 				]
 			},
@@ -132,53 +137,53 @@
 				"branch": "platforms",
 				"icon": "ph-globe",
 				"seo": {
-					"title": "Desarrollo Web Corporativo y E-commerce B2B y B2C",
-					"description": "Sitios web corporativos orientados a conversión y tiendas en línea conectadas a tu inventario, CRM o ERP. Rendimiento, seguridad y SEO técnico."
+					"title": "Páginas Web Profesionales y Tiendas en Línea",
+					"description": "Páginas web rápidas para conseguir clientes y tiendas en línea conectadas a tu inventario. Seguras, claras en celular y listas para Google."
 				},
-				"eyebrow": "Web y E-commerce",
-				"headline": "Plataformas digitales rápidas y estructuradas para captar clientes y vender en línea.",
-				"subtitle": "Construimos sitios corporativos y tiendas en línea con arquitectura moderna, tiempos de carga mínimos e integración real con tu operación.",
+				"eyebrow": "Web y tiendas en línea",
+				"headline": "Páginas rápidas y claras para conseguir más clientes y vender por internet.",
+				"subtitle": "Creamos páginas empresariales y tiendas en línea que cargan rápido en celular, generan confianza y se conectan con tu negocio.",
 				"problems": [
-					"Tu sitio actual es lento, desactualizado o no refleja el nivel profesional de tu empresa.",
-					"Recibes visitas pero el sitio no convierte en cotizaciones calificadas ni ventas.",
-					"Tu tienda en línea no sincroniza inventario ni pedidos con tu almacén o ERP.",
-					"Dependes de plantillas pesadas que fallan en móvil y frenan tu posicionamiento en Google."
+					"Tu página actual es lenta, se ve vieja o no transmite la calidad real de tu empresa.",
+					"La gente entra a tu sitio, pero casi nadie te escribe ni te pide cotización.",
+					"Tu tienda en línea no descuenta del inventario real y terminas vendiendo productos agotados.",
+					"Tu sitio falla en celular y no aparece cuando buscan tus servicios en Google."
 				],
 				"deliverables": [
 					{
-						"title": "Sitios corporativos orientados a conversión",
-						"description": "Arquitectura de información clara, embudos de captación y mensajes pensados para decisores."
+						"title": "Páginas empresariales para conseguir clientes",
+						"description": "Mensajes claros, diseño profesional y botones directos para que te contacten o pidan cotización."
 					},
 					{
-						"title": "Tiendas en línea con pasarelas de pago y envíos",
-						"description": "Catálogos rápidos, checkout sin fricción, pagos seguros y reglas de envío adaptadas a México."
+						"title": "Tiendas en línea con pagos y envíos",
+						"description": "Catálogos fáciles de navegar, cobro seguro con tarjeta y cálculo claro de envíos en México."
 					},
 					{
-						"title": "Conexión con inventario, CRM o ERP",
-						"description": "Sincronización automática de existencias, precios, pedidos y leads con tus sistemas internos."
+						"title": "Conexión con tu inventario o sistema de ventas",
+						"description": "Precios, existencias, pedidos y contactos actualizados en automático sin capturar doble."
 					},
 					{
-						"title": "Rendimiento, seguridad y SEO técnico",
-						"description": "Optimización de Core Web Vitals, metadatos estructurados, HTTPS y despliegue confiable."
+						"title": "Velocidad, seguridad y presencia en Google",
+						"description": "Carga rápida en cualquier teléfono, conexión segura y estructura lista para que te encuentren en Google."
 					}
 				],
 				"useCases": [
-					"Sitios corporativos B2B con diagnóstico o cotizador conectado a CRM.",
-					"Tiendas en línea sincronizadas en tiempo real con inventario en Odoo.",
-					"Catálogos digitales mayoristas con pedidos estructurados y precios por cliente."
+					"Páginas empresariales con diagnóstico o cotizador conectado directo a tu equipo de ventas.",
+					"Tiendas en línea conectadas en tiempo real con tu inventario en Odoo.",
+					"Catálogos digitales para mayoristas con pedidos ordenados y precios por cliente."
 				],
 				"faq": [
 					{
-						"question": "¿Pueden conectar la tienda en línea con Odoo u otro inventario?",
-						"answer": "Sí. Integramos existencias, precios y pedidos para que no tengas que actualizar productos en dos lugares."
+						"question": "¿Pueden conectar la tienda en línea con Odoo o con mi inventario?",
+						"answer": "Sí. Conectamos existencias, precios y pedidos para que no tengas que actualizar productos en dos lados."
 					},
 					{
-						"question": "¿El sitio queda listo para posicionarse en Google?",
-						"answer": "Sí. Entregamos estructura semántica, velocidad optimizada, sitemap, etiquetas canonical/hreflang y datos estructurados."
+						"question": "¿La página queda lista para aparecer en Google?",
+						"answer": "Sí. La entregamos rápida, bien organizada y preparada para que Google la entienda y la muestre a quienes buscan lo que ofreces."
 					},
 					{
-						"question": "¿Incluyen soporte después del lanzamiento?",
-						"answer": "Sí. Ofrecemos planes de mantenimiento, actualizaciones y mejoras continuas para mantener tu plataforma segura y rápida."
+						"question": "¿Incluyen soporte después de publicarla?",
+						"answer": "Sí. Contamos con planes de mantenimiento y cambios para que tu página siempre esté segura y al día."
 					}
 				]
 			},
@@ -187,53 +192,53 @@
 				"branch": "tech_capabilities",
 				"icon": "ph-plugs-connected",
 				"seo": {
-					"title": "Integraciones API y Business Intelligence (BI) para Empresas",
-					"description": "Conectamos tus sistemas vía API, sincronizamos datos entre áreas y construimos tableros ejecutivos de Business Intelligence (BI) en tiempo real."
+					"title": "Conexión de Sistemas y Reportes Claros para Empresas",
+					"description": "Conectamos las herramientas que ya usas para eliminar capturas repetidas y armar tableros con reportes claros en tiempo real."
 				},
-				"eyebrow": "Integraciones y BI",
-				"headline": "Conecta tus herramientas actuales y obtén visibilidad real de tu operación.",
-				"subtitle": "Eliminamos capturas duplicadas y silos de información conectando tus plataformas vía API y convirtiendo tus datos en tableros accionables.",
+				"eyebrow": "Conexiones y reportes",
+				"headline": "Conecta las herramientas que ya usas y ve tus números claros al instante.",
+				"subtitle": "Quitamos las capturas repetidas haciendo que tus programas se comuniquen entre sí y convirtiendo tus datos en reportes fáciles de entender.",
 				"problems": [
-					"Tu equipo copia datos manualmente entre ERP, CRM, tiendas en línea y hojas de cálculo.",
-					"Preparar reportes semanales o cierres de mes consume horas y llega tarde para decidir.",
-					"Cada área maneja sus propios números y no existe una sola fuente de verdad.",
-					"Necesitas modernizar tu arquitectura TI o migrar a la nube sin interrumpir la operación."
+					"Tu equipo copia información a mano de un programa a otro y a hojas de Excel.",
+					"Armar los reportes semanales o el cierre de mes toma horas y llega tarde para decidir.",
+					"Cada área trae números diferentes y cuesta trabajo saber cómo va realmente el negocio.",
+					"Quieres modernizar tus programas o llevarlos a la nube sin parar el trabajo diario."
 				],
 				"deliverables": [
 					{
-						"title": "Conexión entre sistemas y plataformas vía API",
-						"description": "Integraciones robustas con webhooks, colas y monitoreo de errores entre tus herramientas clave."
+						"title": "Conexión entre tus programas actuales",
+						"description": "Hacemos que tu tienda, sistema de ventas, facturación y correo trabajen juntos en automático."
 					},
 					{
-						"title": "Sincronización automática de datos entre áreas",
-						"description": "Flujos confiables entre ventas, inventario, facturación, logística y atención a clientes."
+						"title": "Información sincronizada entre áreas",
+						"description": "Ventas, almacén, entregas y administración viendo siempre los mismos datos actualizados."
 					},
 					{
-						"title": "Tableros ejecutivos (BI) y reportes en tiempo real",
-						"description": "Indicadores de ventas, márgenes, rotación y operación actualizados automáticamente."
+						"title": "Tableros y reportes claros al momento",
+						"description": "Gráficas sencillas de ventas, ganancias, inventario y pendientes actualizadas solas."
 					},
 					{
-						"title": "Consultoría de arquitectura y modernización TI",
-						"description": "Evaluación técnica, hoja de ruta clara y acompañamiento en migraciones Cloud y DevOps."
+						"title": "Asesoría para modernizar tu tecnología",
+						"description": "Te ayudamos a elegir qué herramientas convienen y a pasar tus sistemas a la nube de forma segura."
 					}
 				],
 				"useCases": [
-					"Sincronización automática entre e-commerce, pasarelas de pago y ERP contable.",
-					"Consolidación de datos de múltiples sucursales en un tablero ejecutivo en tiempo real.",
-					"Orquestación de leads desde formularios y campañas directo a CRM y notificaciones internas."
+					"Pasar en automático las ventas de tu tienda en línea a tu inventario y facturación.",
+					"Juntar los números de varias sucursales en un solo tablero fácil de revisar desde el celular.",
+					"Enviar automáticamente los prospectos de tu página web a tu equipo de ventas con alertas inmediatas."
 				],
 				"faq": [
 					{
-						"question": "¿Pueden integrar un sistema antiguo o software de terceros?",
-						"answer": "En la mayoría de los casos sí. Evaluamos sus APIs, webhooks o conectores de base de datos durante el diagnóstico inicial."
+						"question": "¿Pueden conectar un programa antiguo o herramientas de terceros?",
+						"answer": "En la mayoría de los casos sí. En el diagnóstico revisamos qué opciones tiene tu sistema actual para conectarlo."
 					},
 					{
-						"question": "¿Qué herramientas usan para los tableros de BI?",
-						"answer": "Nos adaptamos a tu ecosistema: podemos construir tableros a medida en web o conectar tus datos con Power BI, Looker Studio o Metabase."
+						"question": "¿Dónde vería mis reportes y gráficas?",
+						"answer": "Nos adaptamos a lo que te resulte más cómodo: podemos hacer un panel web propio o conectarlo a herramientas como Power BI o Looker Studio."
 					},
 					{
-						"question": "¿Cómo garantizan que las integraciones no fallen en silencio?",
-						"answer": "Implementamos validación de datos, reintentos controlados y alertas automáticas para detectar y resolver incidencias de inmediato."
+						"question": "¿Qué pasa si alguna conexión falla?",
+						"answer": "Ponemos verificaciones y avisos automáticos para enterarnos de inmediato y resolverlo sin que se pierda información."
 					}
 				]
 			}
@@ -246,15 +251,15 @@
 			"primaryCta": "Start assessment (1 min)",
 			"secondaryCta": "See what's included",
 			"problemsLabel": "When it fits",
-			"problemsHeading": "Signs your operation needs this solution.",
-			"deliverablesLabel": "Scope & deliverables",
-			"deliverablesHeading": "What we design and implement with you.",
-			"useCasesLabel": "Use cases",
-			"useCasesHeading": "Common scenarios for B2B companies.",
+			"problemsHeading": "Signs your business needs this solution.",
+			"deliverablesLabel": "What's included",
+			"deliverablesHeading": "What we build and set up with you.",
+			"useCasesLabel": "Real examples",
+			"useCasesHeading": "How other businesses use it.",
 			"faqLabel": "Frequently asked questions",
 			"faqHeading": "Common questions about this service.",
 			"otherServicesLabel": "Other solutions",
-			"otherServicesHeading": "Explore the rest of our capabilities."
+			"otherServicesHeading": "See the other ways we can help your business."
 		},
 		"services": {
 			"custom_software": {
@@ -263,52 +268,52 @@
 				"icon": "ph-desktop",
 				"seo": {
 					"title": "Custom Software Development for Businesses",
-					"description": "We design and build internal platforms, web applications, mobile apps, and B2B workflow automation tailored to your business operations."
+					"description": "We build internal tools, web platforms, and mobile apps tailored to how your team works every day."
 				},
 				"eyebrow": "Custom software",
-				"headline": "Platforms and applications built around how your team actually operates.",
-				"subtitle": "When spreadsheets or off-the-shelf tools slow down growth, we engineer the exact system your company needs to scale without friction.",
+				"headline": "Tools and apps built around how your team actually works.",
+				"subtitle": "When spreadsheets or generic programs hold you back, we build the exact tool your business needs to move faster without friction.",
 				"problems": [
-					"Your team loses hours every week to manual data entry, disconnected spreadsheets, or chat-based workflows.",
-					"Commercial software forces you to bend core processes that set your business apart.",
-					"You need a client, supplier, or distributor portal tailored to your specific business rules.",
-					"A legacy system is slowing down operations and can no longer keep up with current volume."
+					"Your team spends hours each week entering data by hand in spreadsheets or coordinating over chat.",
+					"Off-the-shelf software forces you to change how you already do things well.",
+					"You need a portal where clients, suppliers, or distributors can place orders and check status.",
+					"An old, slow program can no longer keep up with your current workload."
 				],
 				"deliverables": [
 					{
-						"title": "Tailored B2B & B2C business systems",
-						"description": "Operational portals, multi-branch platforms, and web apps with granular role-based access."
+						"title": "Custom systems for companies or consumers",
+						"description": "Internal portals, multi-branch tools, and web platforms with clear user permissions."
 					},
 					{
-						"title": "Mobile apps & admin dashboards",
-						"description": "Tools for field teams, sales reps, and supervisors synced with your central operations panel."
+						"title": "Mobile apps & easy-to-use panels",
+						"description": "Tools for field staff, sales reps, and managers connected to your main dashboard."
 					},
 					{
-						"title": "Operational workflow automation",
-						"description": "Eliminate repetitive work through custom business rules, alerts, and automated handoffs."
+						"title": "Repetitive tasks on autopilot",
+						"description": "Save time with automatic alerts, quick approvals, and fewer manual steps."
 					},
 					{
-						"title": "Ongoing evolution & technical support",
-						"description": "Continuous post-launch backing to ship new features, tune performance, and keep systems stable."
+						"title": "Ongoing support & improvements",
+						"description": "Continued backing after launch to add new features and keep everything running smoothly."
 					}
 				],
 				"useCases": [
 					"Ordering and tracking portals for wholesale clients or regional distributors.",
-					"Internal operations systems for service orders, approvals, and quality tracking.",
-					"Proprietary SaaS platforms and digital products ready to take to market."
+					"Internal tools to track service orders, deliveries, and approvals.",
+					"Your own digital app or platform ready to offer to customers."
 				],
 				"faq": [
 					{
 						"question": "How long does it take to build custom software?",
-						"answer": "We ship in phases. A first production-ready release typically takes 4 to 10 weeks depending on scope and integrations."
+						"answer": "We deliver in stages. A first working version is usually ready in 4 to 10 weeks depending on the size of the project."
 					},
 					{
-						"question": "Does our company own the code and platform?",
-						"answer": "Yes. We hand over repositories, documentation, and full infrastructure access so your organization retains complete ownership."
+						"question": "Does our company own the finished tool?",
+						"answer": "Yes, completely. We hand over full access, files, and documentation so your business stays in control."
 					},
 					{
-						"question": "Can you integrate it with our existing ERP, CRM, or billing tools?",
-						"answer": "Yes. We architect every system with clean APIs and connectors to integrate seamlessly with Odoo, payment gateways, or accounting software."
+						"question": "Can you connect it with our current sales or billing tools?",
+						"answer": "Yes. We build it ready to connect with tools like Odoo, card payments, or your accounting software."
 					}
 				]
 			},
@@ -317,53 +322,58 @@
 				"branch": "erp",
 				"icon": "ph-database",
 				"seo": {
-					"title": "Odoo ERP Implementation & Custom Development",
-					"description": "Centralize sales, inventory, purchasing, invoicing, and operations in Odoo ERP. Diagnosis, custom modules, data migration, and ongoing support."
+					"title": "Business Management System (ERP) Powered by Odoo",
+					"description": "Manage sales, inventory, purchasing, and invoicing in one ERP system tailored to your business with Odoo. Setup, data transfer, and ongoing support."
 				},
-				"eyebrow": "Odoo ERP",
-				"headline": "Centralize sales, inventory, purchasing, and invoicing in one ERP.",
-				"subtitle": "We implement and tailor Odoo to your company's operational reality—avoiding bloated rollouts or modules your team never adopts.",
+				"eyebrow": "ERP system",
+				"headline": "Manage sales, inventory, purchasing, and invoicing from one system.",
+				"subtitle": "We deliver your all-in-one business management system (ERP) by tailoring Odoo to how your company actually runs—without endless timelines or unused features.",
+				"explainer": {
+					"label": "In plain terms",
+					"title": "What is an ERP and how do we deliver it?",
+					"body": "An ERP is one central system that connects every core area of your business—sales, inventory, purchasing, invoicing, and admin—so you stop jumping between spreadsheets and disconnected tools. At Grupo GARPE, we deliver that result by tailoring Odoo, a proven platform used worldwide, to match how your team works."
+				},
 				"problems": [
-					"Sales, warehouse, and finance work from conflicting numbers and reconciliation takes days.",
-					"You lack real-time visibility into multi-warehouse stock, costs, or product margins.",
-					"Disconnected tools force your team to re-enter invoices, orders, and inventory movements.",
-					"You already run Odoo, but it is misconfigured, slow, or struggling with team adoption."
+					"Sales, warehouse, and admin have different numbers and reconciling them takes days.",
+					"You don't have a clear view of stock per location or what you're truly earning.",
+					"Disconnected tools force your team to enter invoices and orders twice.",
+					"You already have an ERP (like Odoo), but it's poorly set up, slow, or hard for your team to adopt."
 				],
 				"deliverables": [
 					{
-						"title": "Core module diagnosis & configuration",
-						"description": "Structured rollout of Sales, Inventory, Purchasing, Invoicing, CRM, and Accounting."
+						"title": "Setup of your core areas",
+						"description": "Clean rollout of Sales, Inventory, Purchasing, Invoicing, Customer tracking, and Accounting."
 					},
 					{
-						"title": "Custom Odoo development & tailoring",
-						"description": "Bespoke modules, executive reports, approval rules, and workflow adaptations."
+						"title": "Tailored to your business on Odoo",
+						"description": "Clear reports, approval rules, and screens adapted to your daily work with Odoo under the hood."
 					},
 					{
-						"title": "Data migration & hands-on training",
-						"description": "Clean import of catalogs, customers, and balances paired with practical user training."
+						"title": "Data transfer & hands-on training",
+						"description": "Organized import of your products, clients, and balances, plus practical training with real examples."
 					},
 					{
-						"title": "Post-launch support & guidance",
-						"description": "Operational support, preventive maintenance, and ongoing adjustments as your company grows."
+						"title": "Support after launch",
+						"description": "Day-to-day help, maintenance, and updates as your company grows."
 					}
 				],
 				"useCases": [
-					"Distributors and wholesalers managing multiple warehouses and tiered price lists.",
-					"Service businesses needing quotes, project tracking, invoicing, and receivables control.",
-					"Migrations from legacy systems or optimization of existing Odoo deployments."
+					"Distributors and stores with multiple locations, warehouses, and price lists.",
+					"Service businesses needing quick quotes, job tracking, and payment follow-up.",
+					"Companies already using Odoo that want to fix, clean up, or upgrade it."
 				],
 				"faq": [
 					{
-						"question": "Do you work with both Odoo Community and Odoo Enterprise?",
-						"answer": "Yes. We evaluate your operation and budget to recommend Community or Enterprise without unnecessary licensing overhead."
+						"question": "Why do you build the ERP on Odoo?",
+						"answer": "Because instead of reinventing standard business tools (inventory, purchasing, invoicing) from scratch, we start from a proven foundation and focus your budget on tailoring it to what makes your company unique."
 					},
 					{
-						"question": "How do you avoid disrupting daily operations during rollout?",
-						"answer": "We deploy in prioritized phases, validate everything in a staging environment with your team, and support go-live hands-on."
+						"question": "Do you work with both free (Community) and paid (Enterprise) Odoo?",
+						"answer": "Yes. We review your needs and budget to recommend the option that fits best without paying for extras you don't need."
 					},
 					{
-						"question": "Can you rescue or optimize an existing Odoo setup?",
-						"answer": "Yes. We audit your current instance, fix misconfigurations or problematic custom code, and retrain your users."
+						"question": "Will our daily work stop while you set up the ERP?",
+						"answer": "No. We roll out in stages, test everything with your team first, and support you closely on launch day."
 					}
 				]
 			},
@@ -372,53 +382,53 @@
 				"branch": "platforms",
 				"icon": "ph-globe",
 				"seo": {
-					"title": "Corporate Web & E-commerce Development",
-					"description": "Conversion-focused corporate websites and online stores connected to your inventory, CRM, or ERP. Built for speed, security, and technical SEO."
+					"title": "Business Websites & Online Stores",
+					"description": "Fast websites that bring in customers and online stores connected to your inventory. Mobile-friendly, secure, and ready for Google."
 				},
-				"eyebrow": "Web & E-commerce",
-				"headline": "Fast, structured digital platforms built to capture leads and sell online.",
-				"subtitle": "We build corporate sites and online stores with modern architecture, fast load times, and real integration with your back-office operations.",
+				"eyebrow": "Websites & online stores",
+				"headline": "Fast, clear websites built to bring in customers and sell online.",
+				"subtitle": "We build company websites and online stores that load fast on mobile, build trust, and connect with your daily operations.",
 				"problems": [
-					"Your current website is slow, outdated, or doesn't reflect your company's credibility.",
-					"You get traffic, but the site fails to convert visitors into qualified inquiries or orders.",
-					"Your online store doesn't sync stock or orders with your warehouse or ERP.",
-					"Heavy templates hurt mobile usability and hold back your search engine rankings."
+					"Your current site is slow, outdated, or doesn't reflect the real quality of your business.",
+					"People visit your site, but almost nobody reaches out or asks for a quote.",
+					"Your online store doesn't update your real stock, leading to overselling.",
+					"Your site feels clunky on phones and doesn't show up when people search on Google."
 				],
 				"deliverables": [
 					{
-						"title": "Conversion-focused corporate websites",
-						"description": "Clear information architecture, lead capture funnels, and messaging written for B2B buyers."
+						"title": "Business websites built to win inquiries",
+						"description": "Clear messaging, clean design, and direct paths for visitors to reach out or request a quote."
 					},
 					{
 						"title": "Online stores with payments & shipping",
-						"description": "Fast product catalogs, frictionless checkout, secure payment gateways, and shipping rules."
+						"description": "Easy-to-browse catalogs, secure card checkout, and clear shipping rules."
 					},
 					{
-						"title": "Inventory, CRM & ERP connectivity",
-						"description": "Automatic synchronization of stock levels, pricing, orders, and leads with internal systems."
+						"title": "Connected to your inventory or sales system",
+						"description": "Prices, stock, orders, and leads updated automatically without double entry."
 					},
 					{
-						"title": "Performance, security & technical SEO",
-						"description": "Core Web Vitals optimization, structured metadata, HTTPS, and reliable edge deployment."
+						"title": "Speed, security & Google readiness",
+						"description": "Fast loading on any phone, secure browsing, and a clean structure so customers find you on Google."
 					}
 				],
 				"useCases": [
-					"B2B corporate sites with interactive assessments connected directly to your CRM.",
-					"Online stores synced in real time with Odoo inventory and invoicing.",
+					"Company websites with an interactive assessment connected straight to your sales team.",
+					"Online stores synced in real time with your Odoo inventory.",
 					"Wholesale digital catalogs with structured ordering and customer-specific pricing."
 				],
 				"faq": [
 					{
-						"question": "Can you connect the online store with Odoo or another inventory system?",
-						"answer": "Yes. We synchronize stock, pricing, and orders so your team never has to manage products in two places."
+						"question": "Can you connect the online store with Odoo or my inventory?",
+						"answer": "Yes. We sync stock, prices, and orders so you never have to update products in two places."
 					},
 					{
-						"question": "Will the site be ready to rank on search engines?",
-						"answer": "Yes. We ship semantic markup, fast load times, sitemaps, canonical/hreflang tags, and structured data."
+						"question": "Will the website be ready to show up on Google?",
+						"answer": "Yes. We deliver it fast, well-structured, and ready for Google to understand and show to people searching for your services."
 					},
 					{
-						"question": "Do you provide ongoing support after launch?",
-						"answer": "Yes. We offer maintenance and continuous improvement plans to keep your platform fast and secure."
+						"question": "Do you offer support after launch?",
+						"answer": "Yes. We offer maintenance and update plans to keep your site secure and up to date."
 					}
 				]
 			},
@@ -427,53 +437,53 @@
 				"branch": "tech_capabilities",
 				"icon": "ph-plugs-connected",
 				"seo": {
-					"title": "API Integrations & Business Intelligence (BI) for Businesses",
-					"description": "Connect your systems via API, automate data sync across departments, and build real-time Business Intelligence (BI) executive dashboards."
+					"title": "System Connections & Clear Business Reports",
+					"description": "We connect the tools you already use to eliminate double entry and build clear, real-time business reports."
 				},
-				"eyebrow": "Integrations & BI",
-				"headline": "Connect your existing tools and gain real-time visibility into your business.",
-				"subtitle": "We eliminate duplicate data entry and information silos by connecting your platforms via API and turning raw data into actionable dashboards.",
+				"eyebrow": "Connections & reports",
+				"headline": "Connect the tools you already use and see your numbers clearly.",
+				"subtitle": "We eliminate double data entry by making your tools talk to each other and turning your numbers into easy-to-read reports.",
 				"problems": [
-					"Your team manually copies data between ERP, CRM, e-commerce, and spreadsheets.",
-					"Building weekly reports or month-end numbers takes hours and arrives too late to act.",
-					"Every department reports different figures with no single source of truth.",
-					"You need to modernize IT architecture or migrate to the cloud without halting operations."
+					"Your team copies data by hand from one program to another and into spreadsheets.",
+					"Putting together weekly or monthly reports takes hours and arrives too late to act.",
+					"Each department brings different numbers, making it hard to see how the business is really doing.",
+					"You want to modernize your tools or move to the cloud without pausing daily work."
 				],
 				"deliverables": [
 					{
-						"title": "API connections across systems & platforms",
-						"description": "Resilient integrations with webhooks, queues, and error monitoring across your core stack."
+						"title": "Connect your current programs",
+						"description": "Your store, sales tool, invoicing, and email working together automatically."
 					},
 					{
-						"title": "Automated data sync between departments",
-						"description": "Reliable data pipelines linking sales, inventory, invoicing, logistics, and customer support."
+						"title": "Synced information across teams",
+						"description": "Sales, warehouse, deliveries, and admin always looking at the same up-to-date numbers."
 					},
 					{
-						"title": "Executive BI dashboards & real-time reports",
-						"description": "Automated KPIs for revenue, margins, turnover, and operational health."
+						"title": "Clear, live dashboards & reports",
+						"description": "Simple charts for sales, profits, inventory, and open tasks that update on their own."
 					},
 					{
-						"title": "IT architecture & modernization consulting",
-						"description": "Technical audits, clear roadmaps, and hands-on Cloud and DevOps guidance."
+						"title": "Guidance to modernize your tools",
+						"description": "Clear advice on which tools fit best and how to move systems to the cloud safely."
 					}
 				],
 				"useCases": [
-					"Automated sync between e-commerce, payment gateways, and ERP accounting.",
-					"Multi-branch operational data consolidated into a live executive BI dashboard.",
-					"Lead routing from web forms and ad campaigns straight into CRM and internal alerts."
+					"Sending online store sales straight to your inventory and invoicing automatically.",
+					"Combining numbers from multiple locations into one simple dashboard you can check on your phone.",
+					"Routing website leads straight to your sales team with instant alerts."
 				],
 				"faq": [
 					{
-						"question": "Can you integrate legacy software or third-party platforms?",
-						"answer": "In most cases, yes. We review available APIs, webhooks, or database connectors during the initial diagnosis."
+						"question": "Can you connect an older program or third-party tools?",
+						"answer": "In most cases, yes. During the assessment we check how your current tools can be connected."
 					},
 					{
-						"question": "Which tools do you use for BI dashboards?",
-						"answer": "We fit your stack—building custom web dashboards or connecting your data to Power BI, Looker Studio, or Metabase."
+						"question": "Where would I view my reports and charts?",
+						"answer": "Whatever is easiest for you: we can build a simple web panel or connect your data to Power BI or Looker Studio."
 					},
 					{
-						"question": "How do you prevent integrations from failing silently?",
-						"answer": "We implement data validation, controlled retries, and automated alerts so issues are caught and resolved immediately."
+						"question": "What happens if a connection stops working?",
+						"answer": "We set up automatic checks and alerts so we know right away and fix it without losing information."
 					}
 				]
 			}

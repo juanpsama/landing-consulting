@@ -15,8 +15,8 @@ export const SERVICE_SLUGS: Record<ServiceId, Record<Lang, string>> = {
 		en: "custom-software",
 	},
 	erp: {
-		es: "odoo",
-		en: "odoo",
+		es: "erp",
+		en: "erp",
 	},
 	platforms: {
 		es: "web-y-ecommerce",

@@ -9,7 +9,7 @@
 				{ "label": "Inicio", "href": "#inicio" },
 				{ "label": "Nosotros", "href": "#nosotros" },
 				{ "label": "Servicios", "href": "#servicios" },
-				{ "label": "Proceso", "href": "#proceso" },
+				{ "label": "Cómo trabajamos", "href": "#proceso" },
 				{ "label": "Preguntas", "href": "#faq" }
 			],
 			"cta": {
@@ -19,8 +19,8 @@
 		},
 		"hero": {
 			"id": "inicio",
-			"headline": "Software, Odoo e integraciones diseñadas para escalar tu operación.",
-			"subtitle": "Ayudamos a empresas en México a ordenar sus procesos, conectar sus datos y construir plataformas a medida sin soluciones genéricas.",
+			"headline": "Sistemas a medida, ERP y herramientas digitales para que tu negocio trabaje en orden y crezca.",
+			"subtitle": "Ayudamos a empresas en México a organizar su trabajo diario, conectar su información y tener programas hechos a la medida, sin complicaciones.",
 			"primaryCta": {
 				"label": "Iniciar diagnóstico (1 min)",
 				"href": "#contacto"
@@ -30,40 +30,40 @@
 				"href": "#servicios"
 			},
 			"visual": {
-				"badge": "Diagnóstico B2B en 5 pasos",
-				"title": "Arquitectura operativa unificada",
-				"status": "Listo para producción",
+				"badge": "Diagnóstico rápido en 5 pasos",
+				"title": "Todo tu negocio conectado en un solo lugar",
+				"status": "Listo para usar",
 				"nodes": [
 					{
 						"icon": "ph-code",
-						"label": "Software a medida",
-						"meta": "Web, móvil y flujos internos"
+						"label": "Sistemas a medida",
+						"meta": "Programas web, apps y tareas en automático"
 					},
 					{
 						"icon": "ph-database",
-						"label": "ERP Odoo",
-						"meta": "Ventas, inventario y facturación"
+						"label": "Sistema ERP",
+						"meta": "Ventas, inventario, compras y facturación"
 					},
 					{
 						"icon": "ph-plugs-connected",
-						"label": "APIs y BI",
-						"meta": "Datos sincronizados en tiempo real"
+						"label": "Conexiones y reportes",
+						"meta": "Tus datos actualizados al momento"
 					}
 				],
-				"footerNote": "Tuxtla Gutiérrez, Chiapas · Operación en todo México"
+				"footerNote": "Tuxtla Gutiérrez, Chiapas · Atendemos a todo México"
 			}
 		},
 		"about": {
 			"id": "nosotros",
 			"label": "Nosotros",
-			"headline": "Tecnología práctica pensada para la realidad de tu empresa.",
-			"paragraph": "En Grupo GARPE no adaptamos tu negocio a herramientas rígidas. Analizamos cómo opera tu equipo para implementar, desarrollar o integrar la solución exacta que elimina cuellos de botella, desde la consultoría inicial hasta la operación diaria y su mantenimiento continuo."
+			"headline": "Tecnología práctica pensada para el día a día de tu empresa.",
+			"paragraph": "En Grupo GARPE no te obligamos a cambiar tu forma de trabajar para encajar en un programa rígido. Primero entendemos cómo opera tu equipo y luego creamos, instalamos o conectamos la herramienta exacta que te quita trabajo repetitivo, desde el diagnóstico inicial hasta el acompañamiento diario."
 		},
 		"services": {
 			"id": "servicios",
 			"label": "Soluciones",
-			"headline": "Cuatro frentes tecnológicos bajo un mismo equipo.",
-			"subtitle": "Desde sistemas construidos desde cero hasta la implementación de ERP e integración de datos.",
+			"headline": "Cuatro formas en las que ayudamos a tu negocio.",
+			"subtitle": "Desde programas hechos desde cero hasta sistemas de gestión (ERP), páginas web y reportes claros.",
 			"detailsCta": "Ver detalles",
 			"cardCta": "Evaluar este servicio",
 			"items": [
@@ -73,12 +73,12 @@
 					"icon": "ph-desktop",
 					"featured": true,
 					"title": "Software a medida",
-					"description": "Plataformas internas, aplicaciones web y apps móviles construidas alrededor de cómo trabaja tu equipo.",
+					"description": "Programas internos, plataformas web y apps móviles hechos exactamente alrededor de cómo trabaja tu equipo.",
 					"bullets": [
-						"Sistemas empresariales B2B y B2C a la medida",
-						"Aplicaciones móviles y paneles administrativos",
-						"Automatización de flujos operativos",
-						"Mantenimiento evolutivo y soporte técnico"
+						"Sistemas hechos a la medida para vender a empresas o al público",
+						"Apps móviles y paneles fáciles de usar para tu equipo",
+						"Automatización de tareas repetitivas del día a día",
+						"Soporte continuo y mejoras conforme crece tu negocio"
 					]
 				},
 				{
@@ -86,13 +86,13 @@
 					"branch": "erp",
 					"icon": "ph-database",
 					"featured": false,
-					"title": "Implementación y desarrollo Odoo",
-					"description": "Centraliza ventas, inventario, compras, facturación y operación en un solo ERP adaptado a tu negocio.",
+					"title": "Sistema de gestión empresarial (ERP)",
+					"description": "Lleva tus ventas, inventario, compras y facturación en un solo lugar, implementado y adaptado sobre Odoo para tu negocio.",
 					"bullets": [
-						"Diagnóstico y configuración de módulos clave",
-						"Personalización y desarrollo a medida en Odoo",
-						"Migración de datos y capacitación operativa",
-						"Soporte y acompañamiento post-arranque"
+						"Revisión y puesta en marcha de las áreas clave de tu empresa",
+						"Adaptación y funciones a la medida usando Odoo como motor",
+						"Paso ordenado de tus datos actuales y capacitación práctica",
+						"Acompañamiento y soporte continuo después de arrancar"
 					]
 				},
 				{
@@ -100,13 +100,13 @@
 					"branch": "platforms",
 					"icon": "ph-globe",
 					"featured": false,
-					"title": "Web y E-commerce",
-					"description": "Plataformas digitales rápidas, claras y estructuradas para captar clientes o vender en línea.",
+					"title": "Páginas web y tiendas en línea",
+					"description": "Sitios claros, rápidos y profesionales pensados para conseguir más clientes o vender por internet.",
 					"bullets": [
-						"Sitios corporativos orientados a conversión",
-						"Tiendas en línea con pasarelas de pago y envíos",
-						"Conexión con inventario, CRM o ERP",
-						"Rendimiento, seguridad y SEO técnico"
+						"Páginas empresariales diseñadas para generar contactos reales",
+						"Tiendas en línea con cobro con tarjeta y envíos",
+						"Conectadas con tu inventario o sistema de ventas",
+						"Rápidas en celular, seguras y listas para aparecer en Google"
 					]
 				},
 				{
@@ -114,68 +114,68 @@
 					"branch": "tech_capabilities",
 					"icon": "ph-plugs-connected",
 					"featured": false,
-					"title": "Integraciones y Business Intelligence (BI)",
-					"description": "Conectamos tus herramientas actuales para eliminar capturas duplicadas y darte visibilidad real de tu negocio.",
+					"title": "Conexión de sistemas y reportes",
+					"description": "Conectamos las herramientas que ya usas para dejar de capturar lo mismo dos veces y ver tus números claros al instante.",
 					"bullets": [
-						"Conexión entre sistemas y plataformas vía API",
-						"Sincronización automática de datos entre áreas",
-						"Tableros ejecutivos (BI) y reportes en tiempo real",
-						"Consultoría de arquitectura y modernización TI"
+						"Conexión entre tus programas actuales para que trabajen juntos",
+						"Información actualizada en automático entre áreas",
+						"Tableros con reportes claros de ventas, gastos y ganancias",
+						"Asesoría para modernizar tus sistemas sin frenar tu operación"
 					]
 				}
 			]
 		},
 		"process": {
 			"id": "proceso",
-			"label": "Metodología",
-			"headline": "De la necesidad a una solución en producción.",
-			"subtitle": "Un proceso estructurado en 5 etapas para darte visibilidad de avances, tiempos y alcance desde el primer día.",
+			"label": "Cómo trabajamos",
+			"headline": "De tu necesidad a una herramienta funcionando.",
+			"subtitle": "Un proceso claro en 5 pasos para que siempre sepas qué estamos haciendo, cuánto cuesta y cuándo queda listo.",
 			"steps": [
 				{
 					"number": "01",
 					"title": "Diagnóstico inicial",
-					"description": "Identificamos tu reto principal, contexto operativo y prioridades para definir qué debe resolver el proyecto."
+					"description": "Entendemos tu problema principal, cómo trabaja tu equipo hoy y qué es lo más urgente de resolver."
 				},
 				{
 					"number": "02",
-					"title": "Arquitectura y alcance",
-					"description": "Diseñamos los flujos, priorizamos entregables y presentamos una propuesta con tiempos y costos claros."
+					"title": "Plan y propuesta clara",
+					"description": "Definimos paso a paso qué se va a construir y te entregamos tiempos y costos transparentes."
 				},
 				{
 					"number": "03",
-					"title": "Desarrollo por etapas",
-					"description": "Construimos e implementamos en entregas parciales para que valides avances reales sobre la marcha."
+					"title": "Avances por etapas",
+					"description": "Vamos entregando partes funcionales para que revises avances reales sobre la marcha."
 				},
 				{
 					"number": "04",
-					"title": "Pruebas y validación",
-					"description": "Verificamos rendimiento, seguridad e integraciones junto con tu equipo antes del arranque."
+					"title": "Pruebas con tu equipo",
+					"description": "Revisamos que todo funcione rápido, seguro y sin fallas junto con tu equipo antes de salir."
 				},
 				{
 					"number": "05",
-					"title": "Lanzamiento y soporte",
-					"description": "Ponemos en marcha la solución, capacitamos a tus usuarios y acompañamos su evolución y mantenimiento."
+					"title": "Arranque y soporte",
+					"description": "Ponemos la herramienta en marcha, capacitamos a tu personal y te acompañamos en el día a día."
 				}
 			]
 		},
 		"whyUs": {
 			"id": "por-que",
 			"label": "Por qué elegirnos",
-			"headline": "Claridad técnica y respaldo real para tu equipo.",
-			"subtitle": "Más que escribir código, te acompañamos para que la inversión tecnológica realmente se adopte en tu operación.",
+			"headline": "Cuentas claras y respaldo real para tu equipo.",
+			"subtitle": "No solo entregamos un programa y desaparecemos: te acompañamos para que tu equipo realmente lo use y le saque provecho.",
 			"points": [
-				"Alcance, tiempos y presupuestos definidos antes de iniciar",
-				"Comunicación directa con el equipo técnico",
-				"Enfoque consultivo B2B orientado a resultados operativos",
-				"Capacitación práctica para tus usuarios",
-				"Soporte y mantenimiento continuo postlanzamiento",
-				"Base en Tuxtla Gutiérrez, Chiapas, con operación remota en todo México"
+				"Alcance, tiempos y precios claros antes de empezar",
+				"Trato directo con quienes construyen tu proyecto, sin intermediarios",
+				"Soluciones prácticas enfocadas en ahorrar tiempo y vender más",
+				"Capacitación sencilla para que tu equipo lo domine rápido",
+				"Soporte y mantenimiento continuo después de arrancar",
+				"Base en Tuxtla Gutiérrez, Chiapas, atendiendo a todo México"
 			]
 		},
 		"testimonials": {
 			"id": "testimonios",
 			"label": "Testimonios",
-			"headline": "Resultados reales en la operación de nuestros clientes.",
+			"headline": "Resultados reales en negocios como el tuyo.",
 			"serviceLabel": "Experiencia real",
 			"serviceHeadline": "Lo que opinan clientes que contrataron esta solución.",
 			"verifiedSource": {
@@ -190,36 +190,36 @@
 			"items": [
 				{
 					"question": "¿Cómo funciona el diagnóstico inicial?",
-					"answer": "Te toma menos de un minuto responder 5 pasos breves sobre tu reto, operación y presupuesto estimado. Con eso evaluamos el enfoque ideal y te mostramos el siguiente paso (agendar llamada de 15 min o revisar opciones por fases)."
+					"answer": "Te toma menos de un minuto responder 5 preguntas breves sobre tu negocio, tu reto actual y tu presupuesto aproximado. Con eso revisamos qué te conviene más y te mostramos el siguiente paso (agendar una llamada de 15 min o ver opciones por etapas)."
 				},
 				{
-					"question": "¿Qué pasa si tengo un problema operativo pero no sé qué tecnología necesito?",
-					"answer": "Es lo más común. En el diagnóstico elige la opción más cercana a tu reto y nosotros te ayudamos a definir si conviene Odoo, software a medida o una integración."
+					"question": "¿Qué pasa si sé qué problema tengo, pero no sé qué herramienta necesito?",
+					"answer": "Es lo más normal. En el diagnóstico elige la opción más parecida a lo que buscas y nosotros te orientamos para decidir si te conviene un sistema ERP (con Odoo), software a medida o simplemente conectar lo que ya usas."
 				},
 				{
 					"question": "¿Cuánto cuesta un proyecto?",
-					"answer": "El costo depende del alcance, integraciones y urgencia. Al completar el diagnóstico y revisar tu caso, te entregamos una propuesta clara y desglosada, incluso estructurable por fases."
+					"answer": "Depende de qué tan grande sea lo que necesitas y qué tan rápido quieres arrancar. Después del diagnóstico te entregamos una propuesta clara y desglosada, que incluso podemos dividir en etapas."
 				},
 				{
-					"question": "¿Pueden mejorar, integrar o dar mantenimiento a un sistema que ya usamos?",
-					"answer": "Sí. Evaluamos el estado actual de tus plataformas para corregir fallas, conectarlas con otras herramientas o añadir nuevas funciones."
+					"question": "¿Pueden arreglar, mejorar o conectar un sistema que ya usamos?",
+					"answer": "Sí. Revisamos cómo está tu herramienta actual para corregir fallas, conectarla con otros programas o agregarle las funciones que te hacen falta."
 				},
 				{
 					"question": "¿Solo trabajan con empresas en Tuxtla Gutiérrez?",
-					"answer": "Aunque nuestra base está en Tuxtla Gutiérrez, Chiapas, atendemos a empresas en todo México con seguimiento y entregas 100% estructuradas en línea."
+					"answer": "Nuestra oficina está en Tuxtla Gutiérrez, Chiapas, pero atendemos a empresas en todo México con reuniones, seguimiento y entregas 100% en línea."
 				}
 			]
 		},
 		"contact": {
 			"id": "contacto",
 			"label": "Diagnóstico rápido",
-			"headline": "Cuéntanos qué necesita tu empresa.",
+			"headline": "Cuéntanos qué necesita tu negocio.",
 			"subtitle": "Responde 5 pasos en menos de un minuto para entender tu proyecto y darte el siguiente paso exacto, sin vueltas ni formularios eternos."
 		},
 		"footer": {
 			"identity": {
 				"name": "Grupo GARPE",
-				"description": "Software a medida, Odoo, E-commerce e integraciones para empresas.",
+				"description": "Sistemas a medida, ERP (Odoo), páginas web, tiendas en línea y reportes claros para empresas.",
 				"location": "Tuxtla Gutiérrez, Chiapas, México.",
 				"phoneLabel": "Tel: 961 169 2718",
 				"phoneHref": "tel:+529611692718",
@@ -230,16 +230,16 @@
 					"title": "Soluciones",
 					"links": [
 						{ "label": "Software a medida", "href": "/es/servicios/software-a-medida" },
-						{ "label": "Odoo", "href": "/es/servicios/odoo" },
-						{ "label": "Web y E-commerce", "href": "/es/servicios/web-y-ecommerce" },
-						{ "label": "Integraciones y BI", "href": "/es/servicios/integraciones-y-bi" }
+						{ "label": "Sistema ERP", "href": "/es/servicios/erp" },
+						{ "label": "Web y tiendas en línea", "href": "/es/servicios/web-y-ecommerce" },
+						{ "label": "Conexiones y reportes", "href": "/es/servicios/integraciones-y-bi" }
 					]
 				},
 				{
 					"title": "Empresa",
 					"links": [
 						{ "label": "Nosotros", "href": "#nosotros" },
-						{ "label": "Proceso", "href": "#proceso" },
+						{ "label": "Cómo trabajamos", "href": "#proceso" },
 						{ "label": "Preguntas", "href": "#faq" },
 						{ "label": "Diagnóstico", "href": "#contacto" }
 					]
@@ -266,7 +266,7 @@
 				{ "label": "Home", "href": "#inicio" },
 				{ "label": "About", "href": "#nosotros" },
 				{ "label": "Services", "href": "#servicios" },
-				{ "label": "Process", "href": "#proceso" },
+				{ "label": "How we work", "href": "#proceso" },
 				{ "label": "FAQ", "href": "#faq" }
 			],
 			"cta": {
@@ -276,35 +276,35 @@
 		},
 		"hero": {
 			"id": "inicio",
-			"headline": "Software, Odoo & integrations engineered to scale your operation.",
-			"subtitle": "We help businesses across Mexico streamline operations, connect their data, and build custom platforms without generic workarounds.",
+			"headline": "Custom software, ERP systems, and digital tools to keep your business organized and growing.",
+			"subtitle": "We help businesses across Mexico simplify daily work, connect their information, and get tools built for how they actually operate—without the tech headaches.",
 			"primaryCta": {
 				"label": "Start assessment (1 min)",
 				"href": "#contacto"
 			},
 			"secondaryCta": {
-				"label": "Explore solutions",
+				"label": "See solutions",
 				"href": "#servicios"
 			},
 			"visual": {
-				"badge": "5-step B2B assessment",
-				"title": "Unified operational architecture",
-				"status": "Production-ready",
+				"badge": "Quick 5-step assessment",
+				"title": "Your whole business connected in one place",
+				"status": "Ready to use",
 				"nodes": [
 					{
 						"icon": "ph-code",
 						"label": "Custom software",
-						"meta": "Web, mobile & internal workflows"
+						"meta": "Web tools, apps & automated daily tasks"
 					},
 					{
 						"icon": "ph-database",
-						"label": "Odoo ERP",
-						"meta": "Sales, inventory & invoicing"
+						"label": "ERP system",
+						"meta": "Sales, inventory, purchasing & invoicing"
 					},
 					{
 						"icon": "ph-plugs-connected",
-						"label": "APIs & BI",
-						"meta": "Real-time synchronized data"
+						"label": "Connections & reports",
+						"meta": "Your numbers updated in real time"
 					}
 				],
 				"footerNote": "Based in Tuxtla Gutiérrez, Chiapas · Serving all of Mexico"
@@ -313,14 +313,14 @@
 		"about": {
 			"id": "nosotros",
 			"label": "About us",
-			"headline": "Practical technology built for the reality of your business.",
-			"paragraph": "At Grupo GARPE, we don't force your business into rigid tools. We analyze how your team operates to implement, develop, or integrate the exact solution that removes bottlenecks—from initial consulting through daily operations and ongoing maintenance."
+			"headline": "Practical technology built for the day-to-day reality of your business.",
+			"paragraph": "At Grupo GARPE, we don't force your team into rigid programs. We first learn how your business runs and then build, set up, or connect the exact tool that removes repetitive work—from the first conversation through everyday support."
 		},
 		"services": {
 			"id": "servicios",
 			"label": "Solutions",
-			"headline": "Four technical fronts under one team.",
-			"subtitle": "From systems built from scratch to ERP implementation and data integration.",
+			"headline": "Four ways we help your business run smoother.",
+			"subtitle": "From custom-built tools to all-in-one ERP systems, websites, and clear business reports.",
 			"detailsCta": "View details",
 			"cardCta": "Evaluate this service",
 			"items": [
@@ -330,12 +330,12 @@
 					"icon": "ph-desktop",
 					"featured": true,
 					"title": "Custom software",
-					"description": "Internal platforms, web applications, and mobile apps built around how your team actually works.",
+					"description": "Internal tools, web platforms, and mobile apps built around the way your team already works.",
 					"bullets": [
-						"Tailored B2B and B2C business systems",
-						"Mobile applications and admin dashboards",
-						"Operational workflow automation",
-						"Ongoing evolution and technical support"
+						"Custom systems for selling to companies or end customers",
+						"Mobile apps and easy-to-use panels for your staff",
+						"Automation of repetitive daily tasks",
+						"Ongoing support and improvements as you grow"
 					]
 				},
 				{
@@ -343,13 +343,13 @@
 					"branch": "erp",
 					"icon": "ph-database",
 					"featured": false,
-					"title": "Odoo implementation & development",
-					"description": "Centralize sales, inventory, purchasing, invoicing, and operations in one ERP tailored to your company.",
+					"title": "Business management system (ERP)",
+					"description": "Manage sales, inventory, purchasing, and invoicing in one place—built and tailored on Odoo for your business.",
 					"bullets": [
-						"Core module diagnosis and configuration",
-						"Custom Odoo modules and tailoring",
-						"Data migration and operational training",
-						"Post-launch support and guidance"
+						"Setup of the core areas your company needs",
+						"Custom adjustments powered by Odoo under the hood",
+						"Clean transfer of your existing data and hands-on training",
+						"Ongoing support after you go live"
 					]
 				},
 				{
@@ -357,13 +357,13 @@
 					"branch": "platforms",
 					"icon": "ph-globe",
 					"featured": false,
-					"title": "Web & E-commerce",
-					"description": "Fast, clear, structured digital platforms built to capture leads or sell online.",
+					"title": "Websites & online stores",
+					"description": "Fast, clear, professional websites built to bring in new customers or sell online.",
 					"bullets": [
-						"Conversion-focused corporate websites",
-						"Online stores with payment & shipping gateways",
-						"Inventory, CRM, or ERP connectivity",
-						"Performance, security, and technical SEO"
+						"Company websites designed to turn visitors into inquiries",
+						"Online stores with card payments and shipping setup",
+						"Connected to your inventory or sales system",
+						"Fast on mobile, secure, and ready to show up on Google"
 					]
 				},
 				{
@@ -371,69 +371,69 @@
 					"branch": "tech_capabilities",
 					"icon": "ph-plugs-connected",
 					"featured": false,
-					"title": "Integrations & Business Intelligence (BI)",
-					"description": "We connect your existing tools to eliminate duplicate data entry and give you real visibility into your business.",
+					"title": "System connections & reports",
+					"description": "We connect the tools you already use so you stop entering data twice and see clear numbers right away.",
 					"bullets": [
-						"API connections across systems and platforms",
-						"Automated data sync between departments",
-						"Executive BI dashboards and real-time reports",
-						"IT architecture and modernization consulting"
+						"Connect your current programs so they work together",
+						"Automatic data updates across departments",
+						"Clear dashboards showing sales, costs, and profits",
+						"Practical guidance to modernize your tools without disruption"
 					]
 				}
 			]
 		},
 		"process": {
 			"id": "proceso",
-			"label": "Methodology",
-			"headline": "From business need to production solution.",
-			"subtitle": "A structured 5-stage process that gives you clear visibility into progress, timelines, and scope from day one.",
+			"label": "How we work",
+			"headline": "From your idea to a working tool.",
+			"subtitle": "A clear 5-step process so you always know what we're building, what it costs, and when it will be ready.",
 			"steps": [
 				{
 					"number": "01",
-					"title": "Initial diagnosis",
-					"description": "We identify your main challenge, operational context, and priorities to define what the project must solve."
+					"title": "Quick diagnosis",
+					"description": "We understand your main challenge, how your team works today, and what matters most."
 				},
 				{
 					"number": "02",
-					"title": "Architecture & scope",
-					"description": "We design workflows, prioritize deliverables, and present a proposal with clear timelines and costs."
+					"title": "Clear plan & quote",
+					"description": "We map out what we'll build and share transparent timelines and pricing."
 				},
 				{
 					"number": "03",
-					"title": "Phased development",
-					"description": "We build and implement in incremental deliveries so you validate real progress along the way."
+					"title": "Step-by-step progress",
+					"description": "We deliver working pieces in stages so you can review real progress along the way."
 				},
 				{
 					"number": "04",
-					"title": "Testing & validation",
-					"description": "We verify performance, security, and integrations alongside your team before launch."
+					"title": "Team testing",
+					"description": "We check speed, security, and every detail together with your team before launch."
 				},
 				{
 					"number": "05",
 					"title": "Launch & support",
-					"description": "We deploy the solution, train your users, and support its ongoing evolution and maintenance."
+					"description": "We get everything running, train your staff, and stay by your side as you grow."
 				}
 			]
 		},
 		"whyUs": {
 			"id": "por-que",
 			"label": "Why choose us",
-			"headline": "Technical clarity and real backing for your team.",
-			"subtitle": "More than writing code, we stay with you so your technology investment is genuinely adopted in daily operations.",
+			"headline": "Clear terms and real support for your team.",
+			"subtitle": "We don't just hand over a tool and disappear—we stay with you so your team actually uses it and gets value from it.",
 			"points": [
-				"Scope, timelines, and budgets defined before starting",
-				"Direct communication with the technical team",
-				"B2B consultative approach focused on operational outcomes",
-				"Hands-on training for your users",
-				"Continuous post-launch support and maintenance",
+				"Clear scope, timelines, and pricing before we start",
+				"Direct communication with the people building your project",
+				"Practical solutions focused on saving time and increasing sales",
+				"Simple, hands-on training so your team picks it up fast",
+				"Ongoing support and updates after launch",
 				"Based in Tuxtla Gutiérrez, Chiapas, serving all of Mexico remotely"
 			]
 		},
 		"testimonials": {
 			"id": "testimonios",
 			"label": "Testimonials",
-			"headline": "Real results across our clients' operations.",
-			"serviceLabel": "Client feedback",
+			"headline": "Real results for businesses like yours.",
+			"serviceLabel": "Client stories",
 			"serviceHeadline": "What clients who chose this solution say.",
 			"verifiedSource": {
 				"google": "Verified Google review",
@@ -447,36 +447,36 @@
 			"items": [
 				{
 					"question": "How does the initial assessment work?",
-					"answer": "It takes less than a minute to answer 5 short steps about your challenge, operation, and estimated budget. From there we evaluate the ideal approach and show you the exact next step (book a 15-min call or review phased options)."
+					"answer": "It takes less than a minute to answer 5 short questions about your business, your current challenge, and your rough budget. From there we review the best fit and show you the exact next step (a quick 15-min call or phased options)."
 				},
 				{
-					"question": "What if I have an operational problem but don't know what technology I need?",
-					"answer": "That's the most common scenario. In the assessment, pick the option closest to your challenge and we'll help you determine whether Odoo, custom software, or an integration is the right fit."
+					"question": "What if I know my problem, but I'm not sure which tool I need?",
+					"answer": "That's completely normal. Just pick the option closest to your goal in the assessment and we'll help you decide between an ERP system (with Odoo), custom software, or connecting what you already use."
 				},
 				{
 					"question": "How much does a project cost?",
-					"answer": "Cost depends on scope, integrations, and urgency. Once you complete the assessment and we review your case, we deliver a clear, itemized proposal—including phased options."
+					"answer": "It depends on the size of what you need and your timeline. After reviewing your assessment, we send a clear, itemized proposal—and we can split it into phases if needed."
 				},
 				{
-					"question": "Can you improve, integrate, or maintain a system we already use?",
-					"answer": "Yes. We assess the current state of your platforms to fix issues, connect them with other tools, or build new capabilities."
+					"question": "Can you fix, improve, or connect a system we already use?",
+					"answer": "Yes. We review your current setup to fix issues, connect it with your other tools, or add the features you're missing."
 				},
 				{
 					"question": "Do you only work with companies in Tuxtla Gutiérrez?",
-					"answer": "Although we are based in Tuxtla Gutiérrez, Chiapas, we serve businesses across Mexico with 100% structured online tracking and deliveries."
+					"answer": "Our office is in Tuxtla Gutiérrez, Chiapas, and we work with businesses across Mexico with structured online meetings and deliveries."
 				}
 			]
 		},
 		"contact": {
 			"id": "contacto",
 			"label": "Quick assessment",
-			"headline": "Tell us what your company needs.",
-			"subtitle": "Answer 5 steps in under a minute so we understand your project and give you the exact next step—no runaround or endless forms."
+			"headline": "Tell us what your business needs.",
+			"subtitle": "Answer 5 quick steps in under a minute so we understand your project and give you the exact next step—no runaround or endless forms."
 		},
 		"footer": {
 			"identity": {
 				"name": "Grupo GARPE",
-				"description": "Custom software, Odoo, E-commerce, and integrations for businesses.",
+				"description": "Custom software, ERP (Odoo), websites, online stores, and clear reports for businesses.",
 				"location": "Tuxtla Gutiérrez, Chiapas, Mexico.",
 				"phoneLabel": "Phone: 961 169 2718",
 				"phoneHref": "tel:+529611692718",
@@ -487,16 +487,16 @@
 					"title": "Solutions",
 					"links": [
 						{ "label": "Custom software", "href": "/en/services/custom-software" },
-						{ "label": "Odoo", "href": "/en/services/odoo" },
-						{ "label": "Web & E-commerce", "href": "/en/services/web-and-ecommerce" },
-						{ "label": "Integrations & BI", "href": "/en/services/integrations-and-bi" }
+						{ "label": "ERP system", "href": "/en/services/erp" },
+						{ "label": "Websites & online stores", "href": "/en/services/web-and-ecommerce" },
+						{ "label": "Connections & reports", "href": "/en/services/integrations-and-bi" }
 					]
 				},
 				{
 					"title": "Company",
 					"links": [
 						{ "label": "About", "href": "#nosotros" },
-						{ "label": "Process", "href": "#proceso" },
+						{ "label": "How we work", "href": "#proceso" },
 						{ "label": "FAQ", "href": "#faq" },
 						{ "label": "Assessment", "href": "#contacto" }
 					]
