@@ -51,9 +51,19 @@
 		}
 	],
 	"vars": {
+		"ENVIRONMENT": "production",
 		"PUBLIC_BOOKING_URL": "https://cal.com/grupogarpe/diagnostico",
 		"PUBLIC_GARPE_CORE_SUPABASE_ANON_KEY": "sb_publishable_1WRHwW3qg0yobNjDd1W-_Q_cVFraw-M",
 		"PUBLIC_GARPE_CORE_SUPABASE_URL": "https://zesouxqvctsuaapavldd.supabase.co",
 		"PUBLIC_WHATSAPP_NUMBER": "529612401220"
 	},
+	"previews": {
+		"vars": {
+			"ENVIRONMENT": "preview",
+			"PUBLIC_BOOKING_URL": "https://cal.com/grupogarpe/diagnostico",
+			"PUBLIC_GARPE_CORE_SUPABASE_ANON_KEY": "sb_publishable_1WRHwW3qg0yobNjDd1W-_Q_cVFraw-M",
+			"PUBLIC_GARPE_CORE_SUPABASE_URL": "https://zesouxqvctsuaapavldd.supabase.co",
+			"PUBLIC_WHATSAPP_NUMBER": "529612401220"
+		}
+	}
 }

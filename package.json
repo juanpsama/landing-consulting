@@ -29,6 +29,6 @@
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.20",
     "@types/node": "^26.1.1",
-    "wrangler": "^4.110.0"
+    "wrangler": "^4.177.0"
   }
 }
