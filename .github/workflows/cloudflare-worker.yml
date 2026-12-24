@@ -12,7 +12,11 @@ jobs:
                   node-version: 22
                   cache: npm
             - run: npm ci
-            - run: npm run build
+            - name: Build
+              run: |
+                  unset GITHUB_ACTIONS
+                  unset CI 
+                  npm run build
               env:
                   GITHUB_ACTIONS: ""
                   PUBLIC_GARPE_CORE_SUPABASE_URL: ${{ secrets.PUBLIC_GARPE_CORE_SUPABASE_URL }}
@@ -35,4 +39,4 @@ jobs:
               with:
                   apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
                   accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-                  command: versions upload --preview-alias ${{ github.ref_name }}
+                  command: preview
