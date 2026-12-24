@@ -1,11 +1,31 @@
 name: Deploy Landing (Cloudflare Worker)
 on:
     workflow_dispatch: # Disparado manualmente desde garpe-core o GitHub
+        inputs:
+            log_id:
+                description: "ID del log en garpe-core"
+                required: false
+                default: ""
 
 jobs:
     deploy:
         runs-on: ubuntu-latest
         steps:
+            # 1. Reporta "Construyendo" + link exacto de este run en GitHub Actions
+            - name: Reportar inicio a garpe-core
+              if: inputs.log_id != ''
+              run: |
+                  curl -sS -X POST "$GARPE_WEBHOOK_URL" \
+                      -H "Authorization: Bearer $GARPE_WEBHOOK_SECRET" \
+                      -H "Content-Type: application/json" \
+                      -d "{
+                      \"log_id\":\"${{ inputs.log_id}}\",
+                      \"status\":\"building\",
+                      \"external_deployment_id\":\"${{ github.run_id }}\",
+                      \"logs_url\":\"${{ github.server_url }}/${{ github.repository}}/actions/runs/${{ github.run_id }}\"}" || true
+              env:
+                  GARPE_WEBHOOK_URL: ${{ secrets.GARPE_WEBHOOK_URL }}
+                  GARPE_WEBHOOK_SECRET: ${{ secrets.GARPE_WEBHOOK_SECRET }}
             - uses: actions/checkout@v4
             - uses: actions/setup-node@v4
               with:
@@ -39,3 +59,18 @@ jobs:
                   apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
                   accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
                   command: preview
+            # 2. Reporta estatus final + URL exacta devuelta por Wrangler
+            - name: Reportar resultado a garpe-core
+              if: always() && inputs.log_id != ''
+              run: |
+                  DEPLOY_URL="${{ steps.deploy_preview.outputs.deployment-url || steps.deploy_prod.outputs.deployment-url }}"
+                  curl -sS -X POST "$GARPE_WEBHOOK_URL" \
+                      -H "Authorization: Bearer $GARPE_WEBHOOK_SECRET" \
+                      -H "Content-Type: application/json" \
+                      -d "{\"log_id\":\"${{ inputs.log_id }}\",
+                      \"status\":\"${{ job.status }}\",\"deployment_url\":\"${DEPLOY_URL}\",
+                      \"external_deployment_id\":\"${{ github.run_id }}\",
+                      \"logs_url\":\"${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" || true
+              env:
+                  GARPE_WEBHOOK_URL: ${{ secrets.GARPE_WEBHOOK_URL }}
+                  GARPE_WEBHOOK_SECRET: ${{ secrets.GARPE_WEBHOOK_SECRET }}
