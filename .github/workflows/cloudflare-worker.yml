@@ -11,10 +11,13 @@ jobs:
               with:
                   node-version: 22
                   cache: npm
-            - run: npm ci
-            - run: npm run build
+            - name: Build
+              run: |
+                  unset GITHUB_ACTIONS
+                  unset CI 
+                  npm run build
               env:
-                  GITHUB_ACTIONS: ""
+                  GITHUB_ACTIONS: "false"
                   PUBLIC_GARPE_CORE_SUPABASE_URL: ${{ secrets.PUBLIC_GARPE_CORE_SUPABASE_URL }}
                   PUBLIC_GARPE_CORE_SUPABASE_ANON_KEY: ${{secrets.PUBLIC_GARPE_CORE_SUPABASE_ANON_KEY }}
                   PUBLIC_BOOKING_URL: ${{secrets.PUBLIC_BOOKING_URL }}
@@ -35,4 +38,4 @@ jobs:
               with:
                   apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
                   accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-                  command: versions upload --preview-alias ${{ github.ref_name }}
+                  command: preview
