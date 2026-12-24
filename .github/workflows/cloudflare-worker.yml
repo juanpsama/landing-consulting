@@ -14,6 +14,7 @@ jobs:
             - run: npm ci
             - run: npm run build
               env:
+                  GITHUB_ACTIONS: ""
                   PUBLIC_GARPE_CORE_SUPABASE_URL: ${{ secrets.PUBLIC_GARPE_CORE_SUPABASE_URL }}
                   PUBLIC_GARPE_CORE_SUPABASE_ANON_KEY: ${{secrets.PUBLIC_GARPE_CORE_SUPABASE_ANON_KEY }}
                   PUBLIC_BOOKING_URL: ${{secrets.PUBLIC_BOOKING_URL }}
