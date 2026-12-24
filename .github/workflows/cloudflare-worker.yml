@@ -1,77 +1,81 @@
 name: Deploy Landing (Cloudflare Worker)
+
 on:
-    workflow_dispatch: # Disparado manualmente desde garpe-core o GitHub
-        inputs:
-            log_id:
-                description: "ID del log en garpe-core"
-                required: false
-                default: ""
+  workflow_dispatch: # Disparado manualmente desde garpe-core o GitHub
+    inputs:
+      log_id:
+        description: "ID del log en garpe-core"
+        required: false
+        default: ""
 
 jobs:
-    deploy:
-        runs-on: ubuntu-latest
-        steps:
-            # 1. Reporta "Construyendo" + link exacto de este run en GitHub Actions
-            - name: Reportar inicio a garpe-core
-              if: inputs.log_id != ''
-              run: |
-                  curl -sS -X POST "$GARPE_WEBHOOK_URL" \
-                      -H "Authorization: Bearer $GARPE_WEBHOOK_SECRET" \
-                      -H "Content-Type: application/json" \
-                      -d "{
-                      \"log_id\":\"${{ inputs.log_id}}\",
-                      \"status\":\"building\",
-                      \"external_deployment_id\":\"${{ github.run_id }}\",
-                      \"logs_url\":\"${{ github.server_url }}/${{ github.repository}}/actions/runs/${{ github.run_id }}\"}" || true
-              env:
-                  GARPE_WEBHOOK_URL: ${{ secrets.GARPE_WEBHOOK_URL }}
-                  GARPE_WEBHOOK_SECRET: ${{ secrets.GARPE_WEBHOOK_SECRET }}
-            - uses: actions/checkout@v4
-            - uses: actions/setup-node@v4
-              with:
-                  node-version: 22
-                  cache: npm
-            - run: npm ci
-            - name: Build
-              run: |
-                  unset GITHUB_ACTIONS
-                  unset CI 
-                  npm run build
-              env:
-                  GITHUB_ACTIONS: ""
-                  PUBLIC_GARPE_CORE_SUPABASE_URL: ${{ secrets.PUBLIC_GARPE_CORE_SUPABASE_URL }}
-                  PUBLIC_GARPE_CORE_SUPABASE_ANON_KEY: ${{secrets.PUBLIC_GARPE_CORE_SUPABASE_ANON_KEY }}
-                  PUBLIC_BOOKING_URL: ${{secrets.PUBLIC_BOOKING_URL }}
-                  PUBLIC_WHATSAPP_NUMBER: ${{secrets.PUBLIC_WHATSAPP_NUMBER }}
-            # Solo master despliega a Producción (grupogarpe.com)
-            - name: Deploy Producción
-              if: github.ref_name == 'master'
-              uses: cloudflare/wrangler-action@v3
-              with:
-                  apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-                  accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-                  command: deploy
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Reporta "Construyendo" + link exacto de este run en GitHub Actions
+      - name: Reportar inicio a garpe-core
+        if: inputs.log_id != ''
+        run: |
+          curl -sS -X POST "$GARPE_WEBHOOK_URL" \
+            -H "Authorization: Bearer $GARPE_WEBHOOK_SECRET" \
+            -H "Content-Type: application/json" \
+            -d "{\"log_id\":\"${{ inputs.log_id }}\",\"status\":\"building\",\"external_deployment_id\":\"${{ github.run_id }}\",\"logs_url\":\"${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" || true
+        env:
+          GARPE_WEBHOOK_URL: ${{ secrets.GARPE_WEBHOOK_URL }}
+          GARPE_WEBHOOK_SECRET: ${{ secrets.GARPE_WEBHOOK_SECRET }}
 
-            # Cualquier otra rama (develop, feat/*, PRs) crea URL de Preview SIN tocar producción
-            - name: Deploy Preview
-              if: github.ref_name != 'master' && github.ref_name != 'main'
-              uses: cloudflare/wrangler-action@v3
-              with:
-                  apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-                  accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-                  command: preview
-            # 2. Reporta estatus final + URL exacta devuelta por Wrangler
-            - name: Reportar resultado a garpe-core
-              if: always() && inputs.log_id != ''
-              run: |
-                  DEPLOY_URL="${{ steps.deploy_preview.outputs.deployment-url || steps.deploy_prod.outputs.deployment-url }}"
-                  curl -sS -X POST "$GARPE_WEBHOOK_URL" \
-                      -H "Authorization: Bearer $GARPE_WEBHOOK_SECRET" \
-                      -H "Content-Type: application/json" \
-                      -d "{\"log_id\":\"${{ inputs.log_id }}\",
-                      \"status\":\"${{ job.status }}\",\"deployment_url\":\"${DEPLOY_URL}\",
-                      \"external_deployment_id\":\"${{ github.run_id }}\",
-                      \"logs_url\":\"${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" || true
-              env:
-                  GARPE_WEBHOOK_URL: ${{ secrets.GARPE_WEBHOOK_URL }}
-                  GARPE_WEBHOOK_SECRET: ${{ secrets.GARPE_WEBHOOK_SECRET }}
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: |
+          unset GITHUB_ACTIONS
+          unset CI
+          npm run build
+        env:
+          PUBLIC_GARPE_CORE_SUPABASE_URL: ${{ secrets.PUBLIC_GARPE_CORE_SUPABASE_URL }}
+          PUBLIC_GARPE_CORE_SUPABASE_ANON_KEY: ${{ secrets.PUBLIC_GARPE_CORE_SUPABASE_ANON_KEY }}
+          PUBLIC_BOOKING_URL: ${{ secrets.PUBLIC_BOOKING_URL }}
+          PUBLIC_WHATSAPP_NUMBER: ${{ secrets.PUBLIC_WHATSAPP_NUMBER }}
+
+      # Solo master/main despliega a Producción (grupogarpe.com)
+      - name: Deploy Producción
+        id: deploy_prod
+        if: github.ref_name == 'master' || github.ref_name == 'main'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+
+      # Cualquier otra rama (develop, feat/*, PRs) crea URL de Preview SIN tocar producción
+      - name: Deploy Preview
+        id: deploy_preview
+        if: github.ref_name != 'master' && github.ref_name != 'main'
+        run: |
+          set -o pipefail
+          output="$(npx wrangler preview --name "${{ github.ref_name }}" --json)"
+          printf '%s\n' "$output"
+          preview_url="$(printf '%s' "$output" | jq -er '.preview.urls[0]')"
+          echo "deployment-url=$preview_url" >> "$GITHUB_OUTPUT"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      # 2. Reporta estatus final + URL exacta devuelta por Wrangler
+      - name: Reportar resultado a garpe-core
+        if: always() && inputs.log_id != ''
+        run: |
+          DEPLOY_URL="${{ steps.deploy_preview.outputs.deployment-url || steps.deploy_prod.outputs.deployment-url }}"
+          curl -sS -X POST "$GARPE_WEBHOOK_URL" \
+            -H "Authorization: Bearer $GARPE_WEBHOOK_SECRET" \
+            -H "Content-Type: application/json" \
+            -d "{\"log_id\":\"${{ inputs.log_id }}\",\"status\":\"${{ job.status }}\",\"deployment_url\":\"${DEPLOY_URL}\",\"external_deployment_id\":\"${{ github.run_id }}\",\"logs_url\":\"${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" || true
+        env:
+          GARPE_WEBHOOK_URL: ${{ secrets.GARPE_WEBHOOK_URL }}
+          GARPE_WEBHOOK_SECRET: ${{ secrets.GARPE_WEBHOOK_SECRET }}

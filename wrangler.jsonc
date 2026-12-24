@@ -58,6 +58,15 @@
 		"PUBLIC_WHATSAPP_NUMBER": "529612401220"
 	},
 	"previews": {
+		"kv_namespaces": [
+			{
+				"binding": "SESSION",
+				"id": "1394fe7a5de743569586e01a590cb9ac"
+			}
+		],
+		"images": {
+			"binding": "IMAGES"
+		},
 		"vars": {
 			"ENVIRONMENT": "preview",
 			"PUBLIC_BOOKING_URL": "https://cal.com/grupogarpe/diagnostico",
